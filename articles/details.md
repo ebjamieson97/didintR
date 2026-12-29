@@ -1751,7 +1751,7 @@ result of
 with ggplot2, which needs to be installed, and returns a `ggplot`
 object. Its `plot_type` argument chooses among `"event"`,
 `"conditional"`, `"conditional2"`, `"integrated"` and `"integrated2"`,
-and `treated_regions` selects the treated regions to show. A dashed
+and `treated_regions` selects the treated regions to show. A dotted
 vertical line marks the first treated period, and the panels of treated
 regions are ordered from the earliest treated region to the latest.
 

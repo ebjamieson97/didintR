@@ -143,7 +143,7 @@ was called with `notyet = TRUE`, the regions of later cohorts while they
 are not yet treated, as in
 [`didint()`](https://ebjamieson97.github.io/didintR/reference/didint.md).
 Panels of treated regions are ordered from the earliest treated region
-to the latest. A dashed vertical line marks the first treated period.
+to the latest. A dotted vertical line marks the first treated period.
 
 In the plots of `"conditional2"` and `"integrated2"` both lines are zero
 in the pre-treatment period. The gap between them is the treated

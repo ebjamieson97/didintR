@@ -741,7 +741,7 @@ plot:
 | `"integrated"` | Integrated parallel trends: changes since the previous period, per treated region |
 | `"integrated2"` | Integrated parallel trends: changes since the pre-treatment period, per treated region |
 
-In every plot a dashed vertical line marks the first treated period, the
+In every plot a dotted vertical line marks the first treated period, the
 `treated_regions` argument selects the treated regions to show, and
 panels of treated regions are ordered from the earliest treated region
 to the latest. The pre-treatment period of a treated region is the
@@ -852,7 +852,7 @@ With `facet = "region"` there is one panel per treated region and `ccc`
 option, a row of panels per treated region; `ccc` selects the options,
 here a single one. Each panel compares the treated region with the
 average of its control regions. Parallel trends under that option means
-that the two lines move in parallel before the dashed line.
+that the two lines move in parallel before the dotted line.
 
 ``` r
 
@@ -991,9 +991,9 @@ predicted at the treated region’s covariate means.
 change in the treated region’s predicted outcome since the previous
 period (the `delta` column of `plot_data$integrated`) next to the
 average change of its control regions. If the two lines stay close to
-each other in the periods before the dashed line, integrated parallel
+each other in the periods before the dotted line, integrated parallel
 trends is plausible for that region. Under staggered adoption, the gap
-between them in the period at the dashed line is the ATT that
+between them in the period at the dotted line is the ATT that
 [`didint()`](https://ebjamieson97.github.io/didintR/reference/didint.md)
 estimates for that region’s first treated period.
 
