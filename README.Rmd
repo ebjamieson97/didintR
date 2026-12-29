@@ -1,0 +1,152 @@
+---
+output:
+  github_document:
+    md_extensions: -smart
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  fig.width = 9,
+  dpi = 90,
+  out.width = "100%"
+)
+```
+
+# didint
+
+<!-- badges: start -->
+[![Codecov test coverage](https://codecov.io/gh/ebjamieson97/didintR/graph/badge.svg)](https://app.codecov.io/gh/ebjamieson97/didintR)
+<!-- badges: end -->
+
+Integrated difference-in-differences!
+
+**didint** introduces two functions:
+
+- `didint()`, which is used for estimating the average effect of treatment on the treated (ATT) while accounting for various violations of the common causal covariates (CCC) assumption
+- `didint_plot()`, which prepares and draws parallel trends plots that help determine which CCC violation should be accounted for when using `didint()`, as well as event study plots. The plots are drawn with [ggplot2](https://ggplot2.tidyverse.org); the data behind them are returned as well, for use with any other plotting package.
+
+To learn more about the common causal covariates assumption and integrated difference-in-differences please see [Karim & Webb (2025)](https://arxiv.org/abs/2412.14447).
+
+**didint** is a native R version of the Julia package [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl), with the same functions, arguments and results. It does not need Julia.
+
+See more detailed documentation in `vignette("didint")` (examples) and `vignette("details")` (methods and computation).
+
+## Installation
+
+```{r, eval = FALSE}
+install.packages("didint")
+```
+
+## `didint()` - Estimate ATT
+
+The function `didint()` estimates the ATT while adjusting for covariates that may vary by region, time, or both. It works for both staggered and common adoption, and reports heteroskedasticity-robust and jackknife standard errors along with randomization inference p-values. Under common adoption (every treated region treated at the same time) the ATT comes from a single regression of the first-stage estimates on region effects, period effects and a treatment indicator, as in [UN-DID](https://arxiv.org/abs/2403.15910), and only the aggregate ATT (or the ATT of each policy) is reported.
+
+```{r}
+library(didint)
+
+# Load the example data: college attendance in U.S. states, ten of which adopted merit
+# scholarships
+merit <- read.csv("https://raw.githubusercontent.com/ebjamieson97/DiDInt.jl/main/test/data/merit.csv")
+
+# Define treated regions and their respective treatment times
+treated_regions <- c(34, 57, 58, 59, 61, 64, 71, 72, 85, 88)
+treated_times <- c(2000, 1998, 1993, 1997, 1999, 1996, 1991, 1998, 1997, 2000)
+
+# Run DID-INT model
+result <- didint("coll", "state", "year", merit,
+                 treatment_times = treated_times,
+                 treated_regions = treated_regions,
+                 seed = 1234, ccc = "region",
+                 covariates = c("male", "asian", "black"),
+                 agg = "cohort", nperm = 399)
+result
+```
+
+```{r, eval = FALSE}
+# The estimates are stored as data frames...
+result$agg          # the aggregate ATT with its standard errors and p-values
+result$sub          # the sub-aggregate ATTs
+result$att_rt       # the ATT of each treated region in each period
+
+# ...are available as vectors...
+coef(result)
+stderror(result)
+coef(result, level = "sub")      # the seven cohort ATTs
+
+# ...and can be collected in one wide table
+as.data.frame(result)
+```
+
+Other aggregations are available through the `agg` argument (`"cohort"`, `"simple"`, `"region"`, `"rgt"`, `"time"`, `"calendar"`), as are separate ATTs by policy when treated regions adopt different policies (`"policy"`, `"policy_gt"`, `"policy_cohort"`, `"policy_calendar"`, `"policy_time"`). See `vignette("didint")` for details.
+
+## `didint_plot()` - Parallel Trends and Event Study Plots
+
+The `didint_plot()` function prepares the data for parallel trends plots and event study plots. It returns an object that holds a table for each kind of plot and can be drawn with `plot()` (see [Plots](#plots) below).
+
+```{r}
+# Prepare the data for every kind of plot
+plot_data <- didint_plot("coll", "state", "year", merit,
+                         treatment_times = treated_times,
+                         treated_regions = treated_regions,
+                         covariates = c("asian", "black", "male"))
+plot_data
+
+# Conditional parallel trends: the covariate-adjusted mean outcome (lambda) of every region
+# and period, for every ccc option except "int"
+head(plot_data$conditional, 4)
+
+# Integrated parallel trends (ccc = "int"): for each treated region (treated_region_covars),
+# the change since the previous period in the predicted outcome (delta) of that region and of
+# its control regions, all evaluated at that treated region's covariate means
+head(plot_data$integrated, 4)
+
+# Event study: the mean of the treated regions by period relative to treatment
+head(plot_data$event, 4)
+```
+
+The `conditional2` and `integrated2` tables hold the same comparisons as changes since the period before each treated region's treatment (they are not prepared under common adoption, where `didint()` compares with all the pre-treatment periods). The `plot_type` argument of `didint_plot()` selects the kinds of plot data to prepare, for example `plot_type = c("event", "integrated2")`.
+
+## Plots
+
+`plot()` draws the result of `didint_plot()`. Its `plot_type` argument chooses the plot, and it returns a `ggplot` object. ggplot2 needs to be installed. One of each:
+
+```{r event, fig.height = 5.5, fig.alt = "Event study plot"}
+# Event study: the mean of the treated regions by period relative to treatment
+plot(plot_data, plot_type = "event", size = c(9, 5.5))
+```
+
+```{r conditional, fig.height = 6, fig.alt = "Conditional parallel trends plot"}
+# Conditional parallel trends: the covariate-adjusted mean outcome of every region, under
+# each ccc option
+plot(plot_data, plot_type = "conditional", size = c(9, 6))
+```
+
+```{r conditional2, fig.height = 3.5, fig.alt = "Conditional parallel trends plot of changes since the pre-treatment period"}
+# Conditional parallel trends as changes since the pre-treatment period, here for treated
+# region 72 under each ccc option: the gap between the lines is the ATT after treatment and a
+# placebo estimate before
+plot(plot_data, plot_type = "conditional2", treated_regions = 72, size = c(9, 3.5))
+```
+
+```{r integrated, fig.height = 6.5, fig.alt = "Integrated parallel trends plot"}
+# Integrated parallel trends (ccc = "int"): each treated region next to the average of its
+# control regions, as changes since the previous period
+plot(plot_data, plot_type = "integrated", size = c(9, 6.5))
+```
+
+```{r integrated2, fig.height = 6.5, fig.alt = "Integrated parallel trends plot of changes since the pre-treatment period"}
+# Integrated parallel trends as changes since the pre-treatment period
+plot(plot_data, plot_type = "integrated2", size = c(9, 6.5))
+```
+
+There are more options: selecting treated regions and `ccc` options, one panel per treated region for the conditional parallel trends, each control region instead of their average, equal weights, and not-yet-treated regions as controls. They are shown in `vignette("didint")`.
+
+## Citations
+
+- Karim & Webb (2025). ["Good Controls Gone Bad: Difference-in-Differences with Covariates".](https://arxiv.org/abs/2412.14447)
+- MacKinnon & Webb (2020). ["Randomization inference for difference-in-differences with few treated clusters".](https://doi.org/10.1016/j.jeconom.2020.04.024)

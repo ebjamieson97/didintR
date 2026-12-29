@@ -1,0 +1,23 @@
+# R and RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Build and check output
+/doc/
+/Meta/
+docs
+inst/doc
+*.tar.gz
+*.Rcheck/
+
+# CRAN submission files
+cran-comments.md
+CRAN-SUBMISSION
+
+# Author's notes, and scripts for comparing with reference output of DiDInt.jl that is not kept here
+/NOTES.md
+/dev/compare.R
+/dev/prepare.R

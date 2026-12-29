@@ -1,0 +1,16 @@
+template:
+  bootstrap: 5
+  math-rendering: mathjax
+
+reference:
+- title: Estimation
+  contents:
+  - didint
+  - print.didint
+  - coef.didint
+  - as.data.frame.didint
+- title: Plots
+  contents:
+  - didint_plot
+  - plot.didint_plot
+  - print.didint_plot

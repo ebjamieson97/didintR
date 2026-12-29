@@ -1,0 +1,39 @@
+Package: didint
+Title: Integrated Difference-in-Differences
+Version: 0.12.0
+Authors@R: 
+    person("Eric", "Jamieson", email = "ericbrucejamieson@gmail.com", role = c("aut", "cre", "cph"))
+Description: Implements integrated difference-in-differences (DID-INT), a method
+ developed by Karim and Webb (2025) <doi:10.48550/arXiv.2412.14447>. Allows for
+ unbiased estimation of the average effect of treatment on the treated (ATT) in
+ cases when the common causal covariates assumption is violated, that is, when
+ the effects of covariates on the outcome vary by region, time, or both.
+ Supports staggered and common adoption and separate ATTs by policy, and
+ prepares and draws parallel trends plots and event study plots. Reports
+ heteroskedasticity-robust and jackknife standard errors along with p-values
+ from the randomization inference procedure described in MacKinnon and Webb
+ (2020) <doi:10.1016/j.jeconom.2020.04.024>. A native version of the Julia
+ package 'DiDInt.jl' <https://github.com/ebjamieson97/DiDInt.jl>.
+License: MIT + file LICENSE
+Depends: 
+    R (>= 4.0)
+Imports: 
+    grDevices,
+    grid,
+    stats,
+    utils
+Suggests:
+    data.table,
+    ggplot2 (>= 3.4.0),
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    tibble
+Encoding: UTF-8
+Language: en-US
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+URL: https://github.com/ebjamieson97/didintR
+BugReports: https://github.com/ebjamieson97/didintR/issues
+Config/testthat/edition: 3
+VignetteBuilder: knitr
