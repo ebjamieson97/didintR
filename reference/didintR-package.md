@@ -1,7 +1,7 @@
 # didintR: Integrated Difference-in-Differences
 
 Implements integrated difference-in-differences (DID-INT), a method
-developed by Karim & Webb (2025), which allows for unbiased estimation
+developed by Karim & Webb (2026), which allows for unbiased estimation
 of the average effect of treatment on the treated (ATT) when the effects
 of covariates on the outcome vary by region, time, or both.
 
@@ -27,7 +27,7 @@ version of the Julia package
 
 ## References
 
-Karim & Webb (2025). "Good Controls Gone Bad: Difference-in-Differences
+Karim & Webb (2026). "Good Controls Gone Bad: Difference-in-Differences
 with Covariates". <https://arxiv.org/abs/2412.14447>
 
 MacKinnon & Webb (2020). "Randomization inference for

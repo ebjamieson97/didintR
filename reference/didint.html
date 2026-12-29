@@ -159,7 +159,7 @@ depend on a dropped covariate.</p></dd>
 <dd><p>Which version of DID-INT to use, that is, how the effects of the covariates may
 vary: <code>"hom"</code> (not at all), <code>"time"</code> (by period), <code>"region"</code> (by region), <code>"add"</code> (by region
 plus by period) or <code>"int"</code> (by region-period cell). The long differences are the integrated
-ones of Karim &amp; Webb (2025, eqs. 46-47): the change in a region's covariate slopes is
+ones of Karim &amp; Webb (2026, eqs. 46-47): the change in a region's covariate slopes is
 evaluated at the treated region's covariate means. That covariate term cancels in every
 ATT(r,t) except under <code>"int"</code>, so only <code>"int"</code> estimates with covariates depend on it.</p></dd>
 
@@ -311,7 +311,7 @@ estimates and standard errors as vectors.</p>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Under staggered adoption (treated regions with different treatment times) the estimator of
-Karim &amp; Webb (2025) is computed in five steps:</p><ol><li><p>First stage: a covariate-adjusted mean of the outcome, <code>lambda(r,t)</code>, is estimated for
+Karim &amp; Webb (2026) is computed in five steps:</p><ol><li><p>First stage: a covariate-adjusted mean of the outcome, <code>lambda(r,t)</code>, is estimated for
 every region <code>r</code> and period <code>t</code>, with the covariate effects restricted as the <code>ccc</code>
 argument specifies.</p></li>
 <li><p>Long differences: for every region, the change in <code>lambda</code> between a period <code>t</code> and the
@@ -329,7 +329,7 @@ region effects, period effects and the treatment indicator, and the coefficient 
 treatment indicator is the ATT. It compares the periods from treatment on with all the
 pre-treatment periods, instead of with the period just before treatment. Under <code>ccc = "int"</code>
 with covariates the regression uses each cell's fitted outcome at covariate means of the
-treated regions, which keeps the integration of Karim &amp; Webb (2025). There are no ATT(r,t)'s
+treated regions, which keeps the integration of Karim &amp; Webb (2026). There are no ATT(r,t)'s
 and no sub-aggregate ATTs: the result is the aggregate ATT or, with a policy aggregation, the
 ATT of each policy, from one such regression per policy on that policy's treated regions and
 the controls.</p>
@@ -382,7 +382,7 @@ the columns of <code>agg = "policy"</code>, one row per policy.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
-    <p>Karim &amp; Webb (2025). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
+    <p>Karim &amp; Webb (2026). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
 <a href="https://arxiv.org/abs/2412.14447" class="external-link">https://arxiv.org/abs/2412.14447</a></p>
 <p>Karim, Webb, Austin &amp; Strumpf (2026). "Difference-in-Differences with Unpoolable Data".
 <a href="https://arxiv.org/abs/2403.15910" class="external-link">https://arxiv.org/abs/2403.15910</a></p>

@@ -9,14 +9,14 @@
 Source:
 [`inst/CITATION`](https://github.com/ebjamieson97/didintR/blob/main/inst/CITATION)
 
-Karim S, Webb M (2025). “Good Controls Gone Bad:
+Karim S, Webb M (2026). “Good Controls Gone Bad:
 Difference-in-Differences with Covariates.” *arXiv preprint
 arXiv:2412.14447*. <https://arxiv.org/abs/2412.14447>.
 
     @Article{,
       title = {Good Controls Gone Bad: Difference-in-Differences with Covariates},
       author = {Sunny Karim and Matthew D. Webb},
-      year = {2025},
+      year = {2026},
       journal = {arXiv preprint arXiv:2412.14447},
       url = {https://arxiv.org/abs/2412.14447},
     }

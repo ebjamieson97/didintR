@@ -154,7 +154,7 @@ which is close to zero if the trends were parallel before treatment.
 
 ## References
 
-Karim & Webb (2025). "Good Controls Gone Bad: Difference-in-Differences
+Karim & Webb (2026). "Good Controls Gone Bad: Difference-in-Differences
 with Covariates". <https://arxiv.org/abs/2412.14447>
 
 ## Examples

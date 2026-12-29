@@ -214,7 +214,7 @@ of a period and `period` its number, counted from 0.
 
 `didint_plot()` prepares the data for five kinds of plots (the
 `plot_type` argument), all from the first-stage estimates `lambda(r,t)`
-of Karim & Webb (2025, eq. 45), the mean of the outcome for each region
+of Karim & Webb (2026, eq. 45), the mean of the outcome for each region
 and period, adjusted for covariates as each `ccc` option specifies and
 estimated on all regions as in
 [`didint()`](https://ebjamieson97.github.io/didintR/reference/didint.md):
@@ -230,7 +230,7 @@ estimated on all regions as in
   computes its estimates under staggered adoption.
 
 - `"integrated"`: integrated parallel trends (`ccc = "int"`), the
-  diagnostic of Karim & Webb (2025, eqs. 36-38). The outcome is
+  diagnostic of Karim & Webb (2026, eqs. 36-38). The outcome is
   regressed on the covariates separately in every region-period cell.
   For each treated region, the change from one period to the next in the
   predicted outcome is computed for that region and for its control
@@ -263,7 +263,7 @@ on.
 
 ## References
 
-Karim & Webb (2025). "Good Controls Gone Bad: Difference-in-Differences
+Karim & Webb (2026). "Good Controls Gone Bad: Difference-in-Differences
 with Covariates". <https://arxiv.org/abs/2412.14447>
 
 ## See also
