@@ -1,8 +1,8 @@
 # Under the hood: methods and computation
 
-Most pertinent details of **didint** can be found in the [DID-INT
+Most pertinent details of **didintR** can be found in the [DID-INT
 paper](https://doi.org/10.48550/arXiv.2412.14447), however, some details
-that might be of particular interest to users of the **didint** package
+that might be of particular interest to users of the **didintR** package
 are elaborated upon here.
 
 ## Five Step Estimation Procedure
@@ -181,8 +181,8 @@ paper](https://doi.org/10.48550/arXiv.2412.14447). This section serves
 only as a quick reference for the different forms of DID-INT. The
 following table shows the mapping between the DID-INT variation, the
 functional form of \\f\\\left(X^k\_{i,r,t}\right)\\, and the string
-value passed to the `ccc` argument in the **didint** package in order to
-use that form of DID-INT.
+value passed to the `ccc` argument in the **didintR** package in order
+to use that form of DID-INT.
 
 | DID-INT Variation | Functional Form | `ccc` |
 |:---|:---|:---|
@@ -234,7 +234,7 @@ average the \\\widehat{\mathrm{ATT}}(r,t)\\ values of a particular
 treated region, \\r^\*\\, in order to retrieve the subaggregate ATTs per
 treated region. The following table gives an overview of the aggregation
 groupings and the string value passed to the `agg` argument in the
-**didint** package. The groupings apply to staggered adoption: under
+**didintR** package. The groupings apply to staggered adoption: under
 common adoption there are no \\\widehat{\mathrm{ATT}}(r,t)\\ values to
 group, and `agg` only decides whether an ATT is reported for each policy
 (see [Weighting, Aggregation and Policies Under Common
@@ -259,7 +259,7 @@ aggregate ATT can differ across `agg` options. It is the same for every
 
 ## Weighting
 
-An estimate in **didint** is built from three successive averages, and
+An estimate in **didintR** is built from three successive averages, and
 each of them can be weighted by numbers of observations:
 
 1.  the long differences of the control regions are averaged within each
@@ -353,11 +353,11 @@ HC standard error and p-value can still differ, since they are computed
 from different subaggregates; the jackknife standard error and p-value
 cannot, and neither can the randomization inference p-value except under
 `"region"` and `"rgt"`. See [this
-example](https://ebjamieson97.github.io/didintR/articles/didint.html#the-aggregate-att-across-aggregation-options).
+example](https://ebjamieson97.github.io/didintR/articles/didintR.html#the-aggregate-att-across-aggregation-options).
 
 ## Policies
 
-When treated regions adopt different policies, **didint** can report
+When treated regions adopt different policies, **didintR** can report
 separate ATTs for each policy. The policy of each treated region is
 given either by the `pvar` argument (the name of a column holding each
 region’s policy, with missing values, `0`, `"0"` or `""` for
@@ -429,7 +429,7 @@ before period \\t\\ is never used as a control in period \\t\\.
 ## Ensuring Proper Comparisons
 
 In order to best handle data with missing values or inconsistent time
-period coverage across regions, **didint** only computes
+period coverage across regions, **didintR** only computes
 \\\widehat{\mathrm{ATT}}(r,t)\\ when the treated region \\r\\ is
 observed in both period \\t\\ and the period immediately before its
 treatment time, and when at least one control region is observed in both
@@ -447,7 +447,7 @@ In keeping with the common adoption implementation used in
 [UN-DID](https://arxiv.org/abs/2403.15910), and in contrast to the
 staggered adoption procedure used in DID-INT (and UN-DID), which
 compares post-treatment periods against the period immediately prior to
-treatment, the common adoption framework used in **didint** effectively
+treatment, the common adoption framework used in **didintR** effectively
 pools together all the available pre-treatment periods. It applies
 whenever every treated region is first treated in the same period \\g\\,
 which includes the case of a single treated region. Step 1 of the [Five
@@ -476,8 +476,8 @@ UN-DID paper):
 
 \\ w\_{j,t} = \frac{n\_{j,t}}{\sum\_{k} \sum\_{\tau} n\_{k,\tau}} \\
 
-**didint** estimates this regression as it stands for every `ccc` option
-other than `"int"`, and for `"int"` when there are no covariates.
+**didintR** estimates this regression as it stands for every `ccc`
+option other than `"int"`, and for `"int"` when there are no covariates.
 Because of the integrated long differences, two-way DID-INT with
 covariates is a bit more involved (see [Integration Under Common
 Adoption](#integration-under-common-adoption)).
@@ -716,18 +716,19 @@ p-value.
 
 ## Period Grid Construction & Date Matching Procedure
 
-**didint** can handle data at various temporal frequencies including
+**didintR** can handle data at various temporal frequencies including
 daily, weekly, monthly, and yearly observations. The package constructs
 a period grid and matches observations to discrete periods on that grid.
 
 ### Automatic Period Detection
 
-By default, if `freq` is not specified, **didint** automatically detects
-the appropriate period length from the data by examining the maximum
-distance between temporally adjacent time observations and identifies
-whether the data is best represented at a yearly, monthly, weekly, or
-daily frequency (or some combination thereof) and constructs period
-lengths accordingly. The automatic detection accounts for leap years.
+By default, if `freq` is not specified, **didintR** automatically
+detects the appropriate period length from the data by examining the
+maximum distance between temporally adjacent time observations and
+identifies whether the data is best represented at a yearly, monthly,
+weekly, or daily frequency (or some combination thereof) and constructs
+period lengths accordingly. The automatic detection accounts for leap
+years.
 
 ### Manual Period Specification
 
@@ -813,7 +814,7 @@ region, is an error.
 
 ## Standard Errors and P-Values
 
-**didint** reports three types of p-values and two sets of standard
+**didintR** reports three types of p-values and two sets of standard
 errors, for every subaggregate ATT and for the aggregate ATT (and, for
 the policy aggregation options, for the ATT of each policy and for the
 pooled ATT).
@@ -914,7 +915,7 @@ Errors](#computation-of-edge-case-standard-errors).
 
 ## Jackknife
 
-There are two variations to the **didint** jackknife procedure. The
+There are two variations to the **didintR** jackknife procedure. The
 default option is to calculate jackknife estimates of the ATTs while
 dropping one region at a time directly from Step 3 in the [Five Step
 Estimation Procedure](#five-step-estimation-procedure), and the
@@ -985,13 +986,13 @@ there are at least two treated and two control regions.
 
 ## Randomization Inference
 
-The randomization procedure used in **didint** follows the procedure
+The randomization procedure used in **didintR** follows the procedure
 described in [MacKinnon and Webb
 (2020)](https://doi.org/10.1016/j.jeconom.2020.04.024), although for the
 `"region"` and `"rgt"` aggregation options, there is an additional
 randomization step.
 
-The **didint** implementation of the randomization inference procedure
+The **didintR** implementation of the randomization inference procedure
 is as follows:
 
 1.  The total number of unique alternative treatment assignments is
@@ -1078,7 +1079,7 @@ assignment, and that region’s estimate is used in its place.
 With few alternative assignments, the p-value above can only take a few
 distinct values. When the number of permutations used, \\nperm^{\*}\\,
 is smaller than the `ri_kernel_cutoff` argument (99 by default),
-**didint** instead reports the kernel-smoothed p-value of [Racine and
+**didintR** instead reports the kernel-smoothed p-value of [Racine and
 MacKinnon (2007)](https://doi.org/10.1016/j.csda.2006.11.013), which
 replaces the indicator function with a smooth function:
 
@@ -1148,7 +1149,7 @@ columns in the design matrix for a two-way DID-INT model would be
 \\n\_{r} \cdot n\_{t} + n\_{r} \cdot n\_{t} \cdot n\_{k}\\ where
 \\n\_{r}\\ is the number of regions, \\n\_{t}\\ is the number of time
 periods, and \\n\_{k}\\ is the number of covariates. Consequently,
-**didint** takes three different approaches for estimating the
+**didintR** takes three different approaches for estimating the
 \\\hat{\lambda}\_{r,t}\\ values depending on the specific DID-INT
 variation. For each approach, the resulting \\\hat{\lambda}\_{r,t}\\
 values are numerically equivalent to those from the combined regression
@@ -1258,7 +1259,7 @@ the resulting ambiguity in \\\hat{\lambda}\_{r,t}\\ is additive in
 region and period, because such shifts cancel in the long differences;
 collinearity among covariates in general does not have this form.
 
-Under `"hom"`, `"region"`, `"time"` and `"int"`, **didint** therefore
+Under `"hom"`, `"region"`, `"time"` and `"int"`, **didintR** therefore
 drops redundant covariates within each block of the data in which the
 covariate coefficients are estimated (all data, each region, each
 period, or each cell). It goes through the covariates in the order given
@@ -1281,13 +1282,13 @@ last is dropped there. A cell with \\n\\ observations keeps at most
 \\n - 1\\ covariates.
 
 Dropping collinear covariates fixes a convention: the data of a cell
-cannot tell their coefficients apart, so **didint** drops them by a
+cannot tell their coefficients apart, so **didintR** drops them by a
 fixed rule that depends only on the order of the `covariates` argument
 and sets their coefficients to zero. Under `ccc = "int"` this can change
 an \\\widehat{\mathrm{ATT}}(r,t)\\, but only when a cell’s coefficients
 are evaluated at covariate values outside that cell’s data, which
 happens for the treated region’s base period and for the control cells,
-all evaluated at \\\overline{X}\_{r,t}\\. **didint** warns in exactly
+all evaluated at \\\overline{X}\_{r,t}\\. **didintR** warns in exactly
 that case, naming the \\\widehat{\mathrm{ATT}}(r,t)\\ values affected
 and the covariates responsible. Under `"hom"`, `"region"` and `"time"`
 the same rule is used, and a warning names every covariate dropped for
@@ -1299,19 +1300,19 @@ Under `"add"`, each cell’s covariate coefficients are \\\gamma_r +
 \gamma_t\\, so adding a constant to every region’s coefficients and
 subtracting it from every period’s leaves every \\\hat{\lambda}\_{r,t}\\
 and ATT unchanged; this rank deficiency is always present and harmless.
-**didint** therefore does not drop covariates, and uses a solution in
+**didintR** therefore does not drop covariates, and uses a solution in
 which the coefficients of redundant columns of \\Z\\ are zero. Further
 rank deficiencies leave the \\\hat{\lambda}\_{r,t}\\ not unique: they
-depend on which columns count as redundant. **didint** then takes the
+depend on which columns count as redundant. **didintR** then takes the
 columns from left to right (regions first, then periods, with the
 covariates in the order in which they are entered), and a column is
 redundant when it is a combination of the columns before it. Some still
 leave the ATTs unique, for example a covariate that is constant over
 time within a region, whose effect shifts every \\\hat{\lambda}\_{r,t}\\
 of that region by the same amount and cancels in its long differences.
-Others can make the ATTs depend on the solution. **didint** checks every
-such direction and warns when the ATTs are affected. Edge case standard
-errors are not available under `"add"`.
+Others can make the ATTs depend on the solution. **didintR** checks
+every such direction and warns when the ATTs are affected. Edge case
+standard errors are not available under `"add"`.
 
 The warning reports the rank of the design matrix \\Z\\ next to the rank
 that the split between regions and periods leaves. With \\K\\
@@ -1384,7 +1385,7 @@ the \\\hat{\lambda}\_{r,t}\\ values necessitates computing the
 variance-covariance matrix of the \\\hat{\lambda}\_{r,t}\\ values,
 \\\widehat{\mathrm{Var}}(\hat{\lambda})\\. This is a more
 computationally expensive procedure than the standard lambda estimation
-procedure, so by default **didint** does not compute it. Computation of
+procedure, so by default **didintR** does not compute it. Computation of
 edge case standard errors can be toggled on by setting
 `edgecase = TRUE`. When edge case computation is toggled on, the set of
 required \\\hat{\lambda}\_{r,t}\\ values needed to compute ATTs is
@@ -1537,9 +1538,9 @@ that does not report p-values. Without covariates it reduces to \\\sum_k
 [`didint_plot()`](https://ebjamieson97.github.io/didintR/reference/didint_plot.md)
 prepares the data for five kinds of plots, which
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws;
-[`vignette("didint")`](https://ebjamieson97.github.io/didintR/articles/didint.md)
+[`vignette("didintR")`](https://ebjamieson97.github.io/didintR/articles/didintR.md)
 [shows each of
-them](https://ebjamieson97.github.io/didintR/articles/didint.html#plotting-examples).
+them](https://ebjamieson97.github.io/didintR/articles/didintR.html#plotting-examples).
 All are built from the first-stage estimates \\\hat{\lambda}\_{r,t}\\ of
 Step 1 of the [Five Step Estimation
 Procedure](#five-step-estimation-procedure), estimated on all regions
@@ -1759,7 +1760,7 @@ regions are ordered from the earliest treated region to the latest.
 
 The randomization inference procedure and the fast jackknife recompute
 every estimate many times: once for each alternative assignment of the
-treatment times, or once for each removed region. **didint** computes
+treatment times, or once for each removed region. **didintR** computes
 the estimates of all of these cases together. The
 \\\hat{\lambda}\_{r,t}\\ values do not depend on which regions are
 treated, so Step 1 is done once, and every later step is a weighted

@@ -1,9 +1,9 @@
 # Changelog
 
-## didint 0.12.0
+## didintR 1.0.0
 
-- First release: a native R version of version 0.12.0 of the Julia
-  package [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl).
+- First release: a native R version of the Julia package
+  [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl).
   - [`didint()`](https://ebjamieson97.github.io/didintR/reference/didint.md)
     estimates the average effect of treatment on the treated (ATT) by
     integrated difference-in-differences under staggered and common

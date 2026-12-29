@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Integrated Difference-in-Differences • didint</title>
+<title>Integrated Difference-in-Differences • didintR</title>
 <!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
   window.MathJax = {
     chtml: {
@@ -26,9 +26,9 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="index.html">didint</a>
+    <a class="navbar-brand me-2" href="index.html">didintR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,8 +39,8 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Functions</a></li>
 <li class="nav-item"><a class="nav-link" href="articles/details.html">Details</a></li>
-<li class="nav-item"><a class="nav-link" href="articles/didint.html">Examples</a></li>
-<li class="nav-item"><a class="nav-link" href="articles/didint.html#plotting-examples">Plotting Examples</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/didintR.html">Examples</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/didintR.html#plotting-examples">Plotting Examples</a></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -56,17 +56,17 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="didint">didint<a class="anchor" aria-label="anchor" href="#didint"></a>
+<div class="page-header"><h1 id="didintr">didintR<a class="anchor" aria-label="anchor" href="#didintr"></a>
 </h1></div>
 <!-- badges: start -->
 
-<p>Welcome to the <strong>didint</strong> documentation!</p>
-<p><strong>didint</strong> is a package for implementing integrated difference-in-differences (DID-INT), a method developed by <a href="https://doi.org/10.48550/arXiv.2412.14447" class="external-link">Karim &amp; Webb (2025)</a>. <strong>didint</strong> allows for unbiased estimation of the average effect of treatment on the treated (ATT) in cases when the common causal covariates (CCC) assumption is violated. That is, it allows for unbiased estimation of the ATT when the effects of covariates on the outcome of interest vary by region, time, or both. Further, <strong>didint</strong> works for both staggered adoption and common adoption scenarios (assuming that once treated, always treated), and can report separate ATTs for each policy when treated regions adopt different policies.</p>
-<p><strong>didint</strong> introduces two functions: one for estimation (<code><a href="reference/didint.html">didint()</a></code>), and one for parallel trends and event study plots (<code><a href="reference/didint_plot.html">didint_plot()</a></code>). The syntax for these functions can be found <a href="reference/index.html">here</a>.</p>
-<p>Some further details (a look under the hood) can be found on this <a href="articles/details.html">page</a>. Topics covered on this page include everything ranging from weighting options, aggregation methods, standard errors, computation of p-values via the randomization inference procedure described in <a href="https://doi.org/10.1016/j.jeconom.2020.04.024" class="external-link">MacKinnon and Webb (2020)</a>, and how <strong>didint</strong> processes dates and builds periods.</p>
-<p>Examples can be found <a href="articles/didint.html">here</a>, including <a href="articles/didint.html#plotting-examples">examples of every plot</a>!</p>
+<p>Welcome to the <strong>didintR</strong> documentation!</p>
+<p><strong>didintR</strong> is a package for implementing integrated difference-in-differences (DID-INT), a method developed by <a href="https://doi.org/10.48550/arXiv.2412.14447" class="external-link">Karim &amp; Webb (2025)</a>. <strong>didintR</strong> allows for unbiased estimation of the average effect of treatment on the treated (ATT) in cases when the common causal covariates (CCC) assumption is violated. That is, it allows for unbiased estimation of the ATT when the effects of covariates on the outcome of interest vary by region, time, or both. Further, <strong>didintR</strong> works for both staggered adoption and common adoption scenarios (assuming that once treated, always treated), and can report separate ATTs for each policy when treated regions adopt different policies.</p>
+<p><strong>didintR</strong> introduces two functions: one for estimation (<code><a href="reference/didint.html">didint()</a></code>), and one for parallel trends and event study plots (<code><a href="reference/didint_plot.html">didint_plot()</a></code>). The syntax for these functions can be found <a href="reference/index.html">here</a>.</p>
+<p>Some further details (a look under the hood) can be found on this <a href="articles/details.html">page</a>. Topics covered on this page include everything ranging from weighting options, aggregation methods, standard errors, computation of p-values via the randomization inference procedure described in <a href="https://doi.org/10.1016/j.jeconom.2020.04.024" class="external-link">MacKinnon and Webb (2020)</a>, and how <strong>didintR</strong> processes dates and builds periods.</p>
+<p>Examples can be found <a href="articles/didintR.html">here</a>, including <a href="articles/didintR.html#plotting-examples">examples of every plot</a>!</p>
 <p>Changes between versions of the package are listed in the <a href="news/index.html">changelog</a>.</p>
-<p><strong>didint</strong> is a native R version of the Julia package <a href="https://ebjamieson97.github.io/DiDInt.jl/stable/" class="external-link">DiDInt.jl</a>, with the same functions, arguments and results. It does not need Julia.</p>
+<p><strong>didintR</strong> is a native R version of the Julia package <a href="https://ebjamieson97.github.io/DiDInt.jl/stable/" class="external-link">DiDInt.jl</a>, with the same functions, arguments and results. It does not need Julia.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -96,7 +96,7 @@
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
 <ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing didint</a></li>
+<li><a href="authors.html#citation">Citing didintR</a></li>
 </ul>
 </div>
 
@@ -112,7 +112,7 @@
 <ul class="list-unstyled">
 <li><a href="https://github.com/ebjamieson97/didintR/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/ebjamieson97/didintR/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 <li><a href="https://app.codecov.io/gh/ebjamieson97/didintR" class="external-link"><img src="https://codecov.io/gh/ebjamieson97/didintR/graph/badge.svg" alt="Codecov test coverage"></a></li>
-<li><a href="https://CRAN.R-project.org/package=didint" class="external-link"><img src="https://www.r-pkg.org/badges/version/didint" alt="CRAN status"></a></li>
+<li><a href="https://CRAN.R-project.org/package=didintR" class="external-link"><img src="https://www.r-pkg.org/badges/version/didintR" alt="CRAN status"></a></li>
 </ul>
 </div>
 

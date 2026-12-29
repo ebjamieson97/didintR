@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Under the hood: methods and computation • didint</title>
+<title>Under the hood: methods and computation • didintR</title>
 <!-- mathjax math --><script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script><script>
   window.MathJax = {
     chtml: {
@@ -24,9 +24,9 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="../index.html">didint</a>
+    <a class="navbar-brand me-2" href="../index.html">didintR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,8 +37,8 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Functions</a></li>
 <li class="active nav-item"><a class="nav-link" href="../articles/details.html">Details</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/didint.html">Examples</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/didint.html#plotting-examples">Plotting Examples</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/didintR.html">Examples</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/didintR.html#plotting-examples">Plotting Examples</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -68,10 +68,11 @@
 
     
     
-<p>Most pertinent details of <strong>didint</strong> can be found in the
-<a href="https://doi.org/10.48550/arXiv.2412.14447" class="external-link">DID-INT paper</a>,
-however, some details that might be of particular interest to users of
-the <strong>didint</strong> package are elaborated upon here.</p>
+<p>Most pertinent details of <strong>didintR</strong> can be found in
+the <a href="https://doi.org/10.48550/arXiv.2412.14447" class="external-link">DID-INT
+paper</a>, however, some details that might be of particular interest to
+users of the <strong>didintR</strong> package are elaborated upon
+here.</p>
 <div class="section level2">
 <h2 id="five-step-estimation-procedure">Five Step Estimation Procedure<a class="anchor" aria-label="anchor" href="#five-step-estimation-procedure"></a>
 </h2>
@@ -240,7 +241,7 @@ section serves only as a quick reference for the different forms of
 DID-INT. The following table shows the mapping between the DID-INT
 variation, the functional form of <span class="math inline">\(f\!\left(X^k_{i,r,t}\right)\)</span>, and the
 string value passed to the <code>ccc</code> argument in the
-<strong>didint</strong> package in order to use that form of
+<strong>didintR</strong> package in order to use that form of
 DID-INT.</p>
 <table class="table">
 <colgroup>
@@ -334,7 +335,7 @@ treatment time would give us the set of subaggregate ATTs based on
 of a particular treated region, <span class="math inline">\(r^*\)</span>, in order to retrieve the
 subaggregate ATTs per treated region. The following table gives an
 overview of the aggregation groupings and the string value passed to the
-<code>agg</code> argument in the <strong>didint</strong> package. The
+<code>agg</code> argument in the <strong>didintR</strong> package. The
 groupings apply to staggered adoption: under common adoption there are
 no <span class="math inline">\(\widehat{\mathrm{ATT}}(r,t)\)</span>
 values to group, and <code>agg</code> only decides whether an ATT is
@@ -416,8 +417,8 @@ same for every <code>agg</code> option when <code>weighting</code> is
 <div class="section level2">
 <h2 id="weighting">Weighting<a class="anchor" aria-label="anchor" href="#weighting"></a>
 </h2>
-<p>An estimate in <strong>didint</strong> is built from three successive
-averages, and each of them can be weighted by numbers of
+<p>An estimate in <strong>didintR</strong> is built from three
+successive averages, and each of them can be weighted by numbers of
 observations:</p>
 <ol style="list-style-type: decimal">
 <li>the long differences of the control regions are averaged within each
@@ -514,7 +515,7 @@ whichever <code>agg</code> is chosen. The HC standard error and p-value
 can still differ, since they are computed from different subaggregates;
 the jackknife standard error and p-value cannot, and neither can the
 randomization inference p-value except under <code>"region"</code> and
-<code>"rgt"</code>. See <a href="didint.html#the-aggregate-att-across-aggregation-options">this
+<code>"rgt"</code>. See <a href="didintR.html#the-aggregate-att-across-aggregation-options">this
 example</a>.</p>
 </div>
 </div>
@@ -523,7 +524,7 @@ example</a>.</p>
 <h2 id="policies">Policies<a class="anchor" aria-label="anchor" href="#policies"></a>
 </h2>
 <p>When treated regions adopt different policies,
-<strong>didint</strong> can report separate ATTs for each policy. The
+<strong>didintR</strong> can report separate ATTs for each policy. The
 policy of each treated region is given either by the <code>pvar</code>
 argument (the name of a column holding each region’s policy, with
 missing values, <code>0</code>, <code>"0"</code> or <code>""</code> for
@@ -648,7 +649,7 @@ that is treated in or before period <span class="math inline">\(t\)</span> is ne
 <h2 id="ensuring-proper-comparisons">Ensuring Proper Comparisons<a class="anchor" aria-label="anchor" href="#ensuring-proper-comparisons"></a>
 </h2>
 <p>In order to best handle data with missing values or inconsistent time
-period coverage across regions, <strong>didint</strong> only computes
+period coverage across regions, <strong>didintR</strong> only computes
 <span class="math inline">\(\widehat{\mathrm{ATT}}(r,t)\)</span> when
 the treated region <span class="math inline">\(r\)</span> is observed in
 both period <span class="math inline">\(t\)</span> and the period
@@ -667,11 +668,11 @@ periods.</p>
 <p>In keeping with the common adoption implementation used in <a href="https://arxiv.org/abs/2403.15910" class="external-link">UN-DID</a>, and in contrast to
 the staggered adoption procedure used in DID-INT (and UN-DID), which
 compares post-treatment periods against the period immediately prior to
-treatment, the common adoption framework used in <strong>didint</strong>
-effectively pools together all the available pre-treatment periods. It
-applies whenever every treated region is first treated in the same
-period <span class="math inline">\(g\)</span>, which includes the case
-of a single treated region. Step 1 of the <a href="#five-step-estimation-procedure">Five Step Estimation
+treatment, the common adoption framework used in
+<strong>didintR</strong> effectively pools together all the available
+pre-treatment periods. It applies whenever every treated region is first
+treated in the same period <span class="math inline">\(g\)</span>, which
+includes the case of a single treated region. Step 1 of the <a href="#five-step-estimation-procedure">Five Step Estimation
 Procedure</a> is unchanged, and a single regression replaces Steps 2 to
 5.</p>
 <p>Throughout this section <span class="math inline">\(j\)</span>
@@ -698,7 +699,7 @@ UN-DID paper):</p>
 <p><span class="math display">\[
 w_{j,t} = \frac{n_{j,t}}{\sum_{k} \sum_{\tau} n_{k,\tau}}
 \]</span></p>
-<p><strong>didint</strong> estimates this regression as it stands for
+<p><strong>didintR</strong> estimates this regression as it stands for
 every <code>ccc</code> option other than <code>"int"</code>, and for
 <code>"int"</code> when there are no covariates. Because of the
 integrated long differences, two-way DID-INT with covariates is a bit
@@ -937,7 +938,7 @@ randomization inference fast.</p>
 <div class="section level2">
 <h2 id="period-grid-construction-date-matching-procedure">Period Grid Construction &amp; Date Matching Procedure<a class="anchor" aria-label="anchor" href="#period-grid-construction-date-matching-procedure"></a>
 </h2>
-<p><strong>didint</strong> can handle data at various temporal
+<p><strong>didintR</strong> can handle data at various temporal
 frequencies including daily, weekly, monthly, and yearly observations.
 The package constructs a period grid and matches observations to
 discrete periods on that grid.</p>
@@ -945,7 +946,7 @@ discrete periods on that grid.</p>
 <h3 id="automatic-period-detection">Automatic Period Detection<a class="anchor" aria-label="anchor" href="#automatic-period-detection"></a>
 </h3>
 <p>By default, if <code>freq</code> is not specified,
-<strong>didint</strong> automatically detects the appropriate period
+<strong>didintR</strong> automatically detects the appropriate period
 length from the data by examining the maximum distance between
 temporally adjacent time observations and identifies whether the data is
 best represented at a yearly, monthly, weekly, or daily frequency (or
@@ -1051,7 +1052,7 @@ value within a region, is an error.</p>
 <div class="section level2">
 <h2 id="standard-errors-and-p-values">Standard Errors and P-Values<a class="anchor" aria-label="anchor" href="#standard-errors-and-p-values"></a>
 </h2>
-<p><strong>didint</strong> reports three types of p-values and two sets
+<p><strong>didintR</strong> reports three types of p-values and two sets
 of standard errors, for every subaggregate ATT and for the aggregate ATT
 (and, for the policy aggregation options, for the ATT of each policy and
 for the pooled ATT).</p>
@@ -1175,7 +1176,7 @@ Case Standard Errors</a>.</p>
 <div class="section level2">
 <h2 id="jackknife">Jackknife<a class="anchor" aria-label="anchor" href="#jackknife"></a>
 </h2>
-<p>There are two variations to the <strong>didint</strong> jackknife
+<p>There are two variations to the <strong>didintR</strong> jackknife
 procedure. The default option is to calculate jackknife estimates of the
 ATTs while dropping one region at a time directly from Step 3 in the <a href="#five-step-estimation-procedure">Five Step Estimation
 Procedure</a>, and the <span class="math inline">\(\widehat{\mathrm{ATT}}(r,t)\)</span> values, the
@@ -1242,12 +1243,12 @@ there are at least two treated and two control regions.</p>
 <div class="section level2">
 <h2 id="randomization-inference">Randomization Inference<a class="anchor" aria-label="anchor" href="#randomization-inference"></a>
 </h2>
-<p>The randomization procedure used in <strong>didint</strong> follows
+<p>The randomization procedure used in <strong>didintR</strong> follows
 the procedure described in <a href="https://doi.org/10.1016/j.jeconom.2020.04.024" class="external-link">MacKinnon and Webb
 (2020)</a>, although for the <code>"region"</code> and
 <code>"rgt"</code> aggregation options, there is an additional
 randomization step.</p>
-<p>The <strong>didint</strong> implementation of the randomization
+<p>The <strong>didintR</strong> implementation of the randomization
 inference procedure is as follows:</p>
 <ol style="list-style-type: decimal">
 <li>The total number of unique alternative treatment assignments is
@@ -1326,7 +1327,7 @@ its place.</p>
 <p>With few alternative assignments, the p-value above can only take a
 few distinct values. When the number of permutations used, <span class="math inline">\(nperm^{*}\)</span>, is smaller than the
 <code>ri_kernel_cutoff</code> argument (99 by default),
-<strong>didint</strong> instead reports the kernel-smoothed p-value of
+<strong>didintR</strong> instead reports the kernel-smoothed p-value of
 <a href="https://doi.org/10.1016/j.csda.2006.11.013" class="external-link">Racine and
 MacKinnon (2007)</a>, which replaces the indicator function with a
 smooth function:</p>
@@ -1402,8 +1403,8 @@ of columns in the design matrix for a two-way DID-INT model would be
 n_{k}\)</span> where <span class="math inline">\(n_{r}\)</span> is the
 number of regions, <span class="math inline">\(n_{t}\)</span> is the
 number of time periods, and <span class="math inline">\(n_{k}\)</span>
-is the number of covariates. Consequently, <strong>didint</strong> takes
-three different approaches for estimating the <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> values depending on
+is the number of covariates. Consequently, <strong>didintR</strong>
+takes three different approaches for estimating the <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> values depending on
 the specific DID-INT variation. For each approach, the resulting <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> values are
 numerically equivalent to those from the combined regression formulation
 shown in Step 1.</p>
@@ -1516,7 +1517,7 @@ only when the resulting ambiguity in <span class="math inline">\(\hat{\lambda}_{
 and period, because such shifts cancel in the long differences;
 collinearity among covariates in general does not have this form.</p>
 <p>Under <code>"hom"</code>, <code>"region"</code>, <code>"time"</code>
-and <code>"int"</code>, <strong>didint</strong> therefore drops
+and <code>"int"</code>, <strong>didintR</strong> therefore drops
 redundant covariates within each block of the data in which the
 covariate coefficients are estimated (all data, each region, each
 period, or each cell). It goes through the covariates in the order given
@@ -1536,14 +1537,14 @@ case is a categorical covariate whose reference category does not occur
 in a cell: the cell’s dummy variables add up to one, and the dummy
 variable listed last is dropped there. A cell with <span class="math inline">\(n\)</span> observations keeps at most <span class="math inline">\(n - 1\)</span> covariates.</p>
 <p>Dropping collinear covariates fixes a convention: the data of a cell
-cannot tell their coefficients apart, so <strong>didint</strong> drops
+cannot tell their coefficients apart, so <strong>didintR</strong> drops
 them by a fixed rule that depends only on the order of the
 <code>covariates</code> argument and sets their coefficients to zero.
 Under <code>ccc = "int"</code> this can change an <span class="math inline">\(\widehat{\mathrm{ATT}}(r,t)\)</span>, but only
 when a cell’s coefficients are evaluated at covariate values outside
 that cell’s data, which happens for the treated region’s base period and
 for the control cells, all evaluated at <span class="math inline">\(\overline{X}_{r,t}\)</span>.
-<strong>didint</strong> warns in exactly that case, naming the <span class="math inline">\(\widehat{\mathrm{ATT}}(r,t)\)</span> values
+<strong>didintR</strong> warns in exactly that case, naming the <span class="math inline">\(\widehat{\mathrm{ATT}}(r,t)\)</span> values
 affected and the covariates responsible. Under <code>"hom"</code>,
 <code>"region"</code> and <code>"time"</code> the same rule is used, and
 a warning names every covariate dropped for being collinear, since the
@@ -1555,20 +1556,21 @@ not vary within any cell of a block is not reported.</p>
 constant to every region’s coefficients and subtracting it from every
 period’s leaves every <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> and ATT unchanged;
 this rank deficiency is always present and harmless.
-<strong>didint</strong> therefore does not drop covariates, and uses a
+<strong>didintR</strong> therefore does not drop covariates, and uses a
 solution in which the coefficients of redundant columns of <span class="math inline">\(Z\)</span> are zero. Further rank deficiencies
 leave the <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> not
 unique: they depend on which columns count as redundant.
-<strong>didint</strong> then takes the columns from left to right
+<strong>didintR</strong> then takes the columns from left to right
 (regions first, then periods, with the covariates in the order in which
 they are entered), and a column is redundant when it is a combination of
 the columns before it. Some still leave the ATTs unique, for example a
 covariate that is constant over time within a region, whose effect
 shifts every <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> of
 that region by the same amount and cancels in its long differences.
-Others can make the ATTs depend on the solution. <strong>didint</strong>
-checks every such direction and warns when the ATTs are affected. Edge
-case standard errors are not available under <code>"add"</code>.</p>
+Others can make the ATTs depend on the solution.
+<strong>didintR</strong> checks every such direction and warns when the
+ATTs are affected. Edge case standard errors are not available under
+<code>"add"</code>.</p>
 <p>The warning reports the rank of the design matrix <span class="math inline">\(Z\)</span> next to the rank that the split between
 regions and periods leaves. With <span class="math inline">\(K\)</span>
 covariates, <span class="math inline">\(n_r\)</span> regions and <span class="math inline">\(n_t\)</span> periods, <span class="math inline">\(Z\)</span> has <span class="math inline">\(K (n_r
@@ -1639,7 +1641,7 @@ freedom and <code>edgecase</code> changes nothing.</p>
 of the <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> values
 necessitates computing the variance-covariance matrix of the <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> values, <span class="math inline">\(\widehat{\mathrm{Var}}(\hat{\lambda})\)</span>.
 This is a more computationally expensive procedure than the standard
-lambda estimation procedure, so by default <strong>didint</strong> does
+lambda estimation procedure, so by default <strong>didintR</strong> does
 not compute it. Computation of edge case standard errors can be toggled
 on by setting <code>edgecase = TRUE</code>. When edge case computation
 is toggled on, the set of required <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> values needed to
@@ -1795,7 +1797,7 @@ biased.</p>
 <h2 id="plotting-with-didint_plot">Plotting with <code>didint_plot()</code><a class="anchor" aria-label="anchor" href="#plotting-with-didint_plot"></a>
 </h2>
 <p><code><a href="../reference/didint_plot.html">didint_plot()</a></code> prepares the data for five kinds of plots,
-which <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> draws; <code><a href="../articles/didint.html">vignette("didint")</a></code> <a href="didint.html#plotting-examples">shows each of them</a>. All are
+which <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> draws; <code><a href="../articles/didintR.html">vignette("didintR")</a></code> <a href="didintR.html#plotting-examples">shows each of them</a>. All are
 built from the first-stage estimates <span class="math inline">\(\hat{\lambda}_{r,t}\)</span> of Step 1 of the <a href="#five-step-estimation-procedure">Five Step Estimation
 Procedure</a>, estimated on all regions exactly as in
 <code><a href="../reference/didint.html">didint()</a></code>. The <code>plot_type</code> argument of
@@ -2011,7 +2013,7 @@ treated region to the latest.</p>
 <p>The randomization inference procedure and the fast jackknife
 recompute every estimate many times: once for each alternative
 assignment of the treatment times, or once for each removed region.
-<strong>didint</strong> computes the estimates of all of these cases
+<strong>didintR</strong> computes the estimates of all of these cases
 together. The <span class="math inline">\(\hat{\lambda}_{r,t}\)</span>
 values do not depend on which regions are treated, so Step 1 is done
 once, and every later step is a weighted mean. This section describes

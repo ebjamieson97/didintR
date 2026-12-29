@@ -37,13 +37,13 @@ Econometrics*, **218**(2), 435-450.
       url = {https://doi.org/10.1016/j.jeconom.2020.04.024},
     }
 
-Jamieson E (2026). “didint: Integrated Difference-in-Differences.” R
-package version 0.12.0, <https://github.com/ebjamieson97/didintR>.
+Jamieson E (2026). “didintR: Integrated Difference-in-Differences.” R
+package version 1.0.0, <https://github.com/ebjamieson97/didintR>.
 
     @Misc{,
-      title = {didint: Integrated Difference-in-Differences},
+      title = {didintR: Integrated Difference-in-Differences},
       author = {Eric Jamieson},
       year = {2026},
-      note = {R package version 0.12.0},
+      note = {R package version 1.0.0},
       url = {https://github.com/ebjamieson97/didintR},
     }
