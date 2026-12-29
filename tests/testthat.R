@@ -1,4 +1,4 @@
 library(testthat)
-library(didint)
+library(didintR)
 
-test_check("didint")
+test_check("didintR")

@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# didint
+# didintR
 
 <!-- badges: start -->
 
@@ -9,12 +9,12 @@
 [![Codecov test
 coverage](https://codecov.io/gh/ebjamieson97/didintR/graph/badge.svg)](https://app.codecov.io/gh/ebjamieson97/didintR)
 [![CRAN
-status](https://www.r-pkg.org/badges/version/didint)](https://CRAN.R-project.org/package=didint)
+status](https://www.r-pkg.org/badges/version/didintR)](https://CRAN.R-project.org/package=didintR)
 <!-- badges: end -->
 
 Integrated difference-in-differences!
 
-**didint** introduces two functions:
+**didintR** introduces two functions:
 
 -   `didint()`, which is used for estimating the average effect of
     treatment on the treated (ATT) while accounting for various
@@ -29,17 +29,17 @@ To learn more about the common causal covariates assumption and
 integrated difference-in-differences please see [Karim & Webb
 (2025)](https://arxiv.org/abs/2412.14447).
 
-**didint** is a native R version of the Julia package
+**didintR** is a native R version of the Julia package
 [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl), with the same
 functions, arguments and results. It does not need Julia.
 
-See more detailed documentation in `vignette("didint")` (examples) and
+See more detailed documentation in `vignette("didintR")` (examples) and
 `vignette("details")` (methods and computation).
 
 ## Installation
 
 ``` r
-install.packages("didint")
+install.packages("didintR")
 ```
 
 ## `didint()` - Estimate ATT
@@ -55,7 +55,7 @@ effects, period effects and a treatment indicator, as in
 (or the ATT of each policy) is reported.
 
 ``` r
-library(didint)
+library(didintR)
 
 # Load the example data: college attendance in U.S. states, ten of which adopted merit
 # scholarships
@@ -126,7 +126,7 @@ Other aggregations are available through the `agg` argument (`"cohort"`,
 `"simple"`, `"region"`, `"rgt"`, `"time"`, `"calendar"`), as are
 separate ATTs by policy when treated regions adopt different policies
 (`"policy"`, `"policy_gt"`, `"policy_cohort"`, `"policy_calendar"`,
-`"policy_time"`). See `vignette("didint")` for details.
+`"policy_time"`). See `vignette("didintR")` for details.
 
 ## `didint_plot()` - Parallel Trends and Event Study Plots
 
@@ -241,7 +241,7 @@ There are more options: selecting treated regions and `ccc` options, one
 panel per treated region for the conditional parallel trends, each
 control region instead of their average, equal weights, and
 not-yet-treated regions as controls. They are shown in
-`vignette("didint")`.
+`vignette("didintR")`.
 
 ## Citations
 

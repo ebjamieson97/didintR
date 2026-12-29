@@ -1,4 +1,4 @@
-#' didint: Integrated Difference-in-Differences
+#' didintR: Integrated Difference-in-Differences
 #'
 #' @description
 #' Implements integrated difference-in-differences (DID-INT), a method developed by Karim &
@@ -12,7 +12,7 @@
 #' - [didint_plot()] prepares the data for parallel trends plots and event study plots, which
 #'   [plot()][plot.didint_plot] draws.
 #'
-#' `vignette("didint")` shows worked examples and `vignette("details")` describes the method and
+#' `vignette("didintR")` shows worked examples and `vignette("details")` describes the method and
 #' its computation. The package is a native version of the Julia package
 #' [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl).
 #'

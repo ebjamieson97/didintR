@@ -24,10 +24,10 @@ bibentry(bibtype = "Article",
 )
 
 bibentry(bibtype = "Misc",
-         title = "didint: Integrated Difference-in-Differences",
+         title = "didintR: Integrated Difference-in-Differences",
          author = person("Eric", "Jamieson"),
          year = "2026",
          note = note,
          url = "https://github.com/ebjamieson97/didintR",
-         header = "To cite the didint software package:\n"
+         header = "To cite the didintR software package:\n"
 )

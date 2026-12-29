@@ -18,31 +18,31 @@ knitr::opts_chunk$set(
 )
 ```
 
-# didint
+# didintR
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/ebjamieson97/didintR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ebjamieson97/didintR/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/ebjamieson97/didintR/graph/badge.svg)](https://app.codecov.io/gh/ebjamieson97/didintR)
-[![CRAN status](https://www.r-pkg.org/badges/version/didint)](https://CRAN.R-project.org/package=didint)
+[![CRAN status](https://www.r-pkg.org/badges/version/didintR)](https://CRAN.R-project.org/package=didintR)
 <!-- badges: end -->
 
 Integrated difference-in-differences!
 
-**didint** introduces two functions:
+**didintR** introduces two functions:
 
 - `didint()`, which is used for estimating the average effect of treatment on the treated (ATT) while accounting for various violations of the common causal covariates (CCC) assumption
 - `didint_plot()`, which prepares and draws parallel trends plots that help determine which CCC violation should be accounted for when using `didint()`, as well as event study plots. The plots are drawn with [ggplot2](https://ggplot2.tidyverse.org); the data behind them are returned as well, for use with any other plotting package.
 
 To learn more about the common causal covariates assumption and integrated difference-in-differences please see [Karim & Webb (2025)](https://arxiv.org/abs/2412.14447).
 
-**didint** is a native R version of the Julia package [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl), with the same functions, arguments and results. It does not need Julia.
+**didintR** is a native R version of the Julia package [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl), with the same functions, arguments and results. It does not need Julia.
 
-See more detailed documentation in `vignette("didint")` (examples) and `vignette("details")` (methods and computation).
+See more detailed documentation in `vignette("didintR")` (examples) and `vignette("details")` (methods and computation).
 
 ## Installation
 
 ```{r, eval = FALSE}
-install.packages("didint")
+install.packages("didintR")
 ```
 
 ## `didint()` - Estimate ATT
@@ -50,7 +50,7 @@ install.packages("didint")
 The function `didint()` estimates the ATT while adjusting for covariates that may vary by region, time, or both. It works for both staggered and common adoption, and reports heteroskedasticity-robust and jackknife standard errors along with randomization inference p-values. Under common adoption (every treated region treated at the same time) the ATT comes from a single regression of the first-stage estimates on region effects, period effects and a treatment indicator, as in [UN-DID](https://arxiv.org/abs/2403.15910), and only the aggregate ATT (or the ATT of each policy) is reported.
 
 ```{r}
-library(didint)
+library(didintR)
 
 # Load the example data: college attendance in U.S. states, ten of which adopted merit
 # scholarships
@@ -85,7 +85,7 @@ coef(result, level = "sub")      # the seven cohort ATTs
 as.data.frame(result)
 ```
 
-Other aggregations are available through the `agg` argument (`"cohort"`, `"simple"`, `"region"`, `"rgt"`, `"time"`, `"calendar"`), as are separate ATTs by policy when treated regions adopt different policies (`"policy"`, `"policy_gt"`, `"policy_cohort"`, `"policy_calendar"`, `"policy_time"`). See `vignette("didint")` for details.
+Other aggregations are available through the `agg` argument (`"cohort"`, `"simple"`, `"region"`, `"rgt"`, `"time"`, `"calendar"`), as are separate ATTs by policy when treated regions adopt different policies (`"policy"`, `"policy_gt"`, `"policy_cohort"`, `"policy_calendar"`, `"policy_time"`). See `vignette("didintR")` for details.
 
 ## `didint_plot()` - Parallel Trends and Event Study Plots
 
@@ -147,7 +147,7 @@ plot(plot_data, plot_type = "integrated", size = c(9, 6.5))
 plot(plot_data, plot_type = "integrated2", size = c(9, 6.5))
 ```
 
-There are more options: selecting treated regions and `ccc` options, one panel per treated region for the conditional parallel trends, each control region instead of their average, equal weights, and not-yet-treated regions as controls. They are shown in `vignette("didint")`.
+There are more options: selecting treated regions and `ccc` options, one panel per treated region for the conditional parallel trends, each control region instead of their average, equal weights, and not-yet-treated regions as controls. They are shown in `vignette("didintR")`.
 
 ## Citations
 

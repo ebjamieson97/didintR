@@ -17,17 +17,22 @@ navbar:
       href: articles/details.html
     examples:
       text: Examples
-      href: articles/didint.html
+      href: articles/didintR.html
     plotting:
       text: Plotting Examples
-      href: articles/didint.html#plotting-examples
+      href: articles/didintR.html#plotting-examples
+
+# Addresses of the pages before the package was renamed
+redirects:
+- ["articles/didint.html", "articles/didintR.html"]
+- ["reference/didint-package.html", "reference/didintR-package.html"]
 
 articles:
 - title: Articles
   navbar: ~
   contents:
   - details
-  - didint
+  - didintR
 
 reference:
 - title: "`didint()` - Estimate ATT"

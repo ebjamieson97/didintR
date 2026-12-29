@@ -1,6 +1,6 @@
-Package: didint
+Package: didintR
 Title: Integrated Difference-in-Differences
-Version: 0.12.0
+Version: 1.0.0
 Authors@R: 
     person("Eric", "Jamieson", email = "ericbrucejamieson@gmail.com", role = c("aut", "cre", "cph"))
 Description: Implements integrated difference-in-differences (DID-INT), a method

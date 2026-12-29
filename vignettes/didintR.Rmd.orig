@@ -1,37 +1,43 @@
 ---
-title: "didint: examples"
+title: "didintR: examples"
 output:
   rmarkdown::html_vignette:
     toc: true
     toc_depth: 2
 vignette: >
-  %\VignetteIndexEntry{didint: examples}
+  %\VignetteIndexEntry{didintR: examples}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-
+```{r, include = FALSE}
+has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
+knitr::opts_chunk$set(
+  collapse   = TRUE,
+  comment    = "#>",
+  fig.width  = 7,
+  fig.height = 4.5,
+  dpi        = 150,
+  dev        = "ragg_png",
+  out.width  = "100%",
+  fig.cap    = "",
+  fig.path   = "didintR-"
+)
+```
 
 The examples below use the example data of DiDInt.jl: individual-level survey data
 on college attendance (`coll`), state identifiers (`state`), survey year (`year`), and
 demographic covariates (`male`, `asian`, `black`). The data cover the U.S. states from 1989 to
 2000 and are used to study the effect of merit scholarships on college attendance. Each state
-is a region in the terminology of **didint**, so the `state` column is passed as the `region`
+is a region in the terminology of **didintR**, so the `state` column is passed as the `region`
 argument.
 
-
-``` r
-library(didint)
+```{r}
+library(didintR)
 
 merit <- read.csv("https://raw.githubusercontent.com/ebjamieson97/DiDInt.jl/main/test/data/merit.csv")
 merit <- merit[c("coll", "male", "black", "asian", "year", "state")]
 head(merit, 5)
-#>   coll male black asian year state
-#> 1    0    1     0     0 1993    11
-#> 2    1    1     0     0 1997    11
-#> 3    1    0     0     0 1992    11
-#> 4    0    1     0     0 1989    11
-#> 5    0    1     0     0 1991    11
 ```
 
 The formulas behind the estimates, the standard errors, the p-values and the plots are in
@@ -44,8 +50,7 @@ merit-aid programmes at different points between 1991 and 2000.
 
 ### Running `didint()`
 
-
-``` r
+```{r}
 # treated_regions and the state column could also be character vectors; here they happen to be
 # numeric codes instead of state names
 treated_regions <- c(34, 57, 58, 59, 61, 64, 71, 72, 85, 88)
@@ -62,38 +67,6 @@ result <- didint(
   nperm      = 399
 )
 result
-#> DID-INT results
-#>   Outcome:          coll
-#>   Model:            Region-Varying DID-INT (ccc = "region")
-#>   Covariates:       male, asian, black
-#>   Aggregation:      "cohort" (by treatment time)
-#>   Weighting:        "both"
-#>   Controls:         never-treated regions
-#>   Periods:          1 year, from 1989 to 2000
-#>   Standard errors:  HC1 (se) and jackknife (jknife_se)
-#>   Permutations:     399 (seed 1234)
-#> 
-#> Aggregate ATT
-#>       estimate      att        se       pval jknife_se jknife_pval ri_pval
-#>  Aggregate ATT 0.046241 0.0076988 0.00095924  0.012352  0.00046902   0.105
-#> 
-#> Sub-aggregate ATTs by treatment time (7)
-#>  treatment_time        att        se     pval jknife_se jknife_pval ri_pval
-#>      1991-01-01  0.0553354 0.0222024 0.034291        NA          NA  0.4475
-#>      1993-01-01  0.0504489 0.0161905 0.016939        NA          NA  0.5250
-#>      1996-01-01  0.0424116 0.0255707 0.172536        NA          NA  0.5625
-#>      1997-01-01  0.0606879 0.0236147 0.037012  0.032876    0.070819  0.2775
-#>      1998-01-01  0.0398137 0.0406649 0.372511  0.081340    0.626647  0.5925
-#>      1999-01-01  0.0017362 0.0035057 0.707256        NA          NA  0.9825
-#>      2000-01-01 -0.0253317 0.0333203 0.586179  0.097144    0.795346  0.7750
-#>    weight
-#>  0.201796
-#>  0.191535
-#>  0.075673
-#>  0.321077
-#>  0.108593
-#>  0.035485
-#>  0.065840
 ```
 
 `didint()` returns an object of class `didint`. Printing it, as above, shows a summary of the
@@ -106,91 +79,37 @@ Jackknife standard errors are `NA` for cohorts with a single treated region (see
 The estimates are stored as data frames in the elements of the result. The aggregate ATT with
 its standard errors and p-values:
 
-
-``` r
+```{r}
 result$agg
-#>        estimate        att          se         pval  jknife_se  jknife_pval
-#> 1 Aggregate ATT 0.04624138 0.007698811 0.0009592368 0.01235155 0.0004690204
-#>   ri_pval
-#> 1   0.105
 ```
 
 The sub-aggregate ATTs, with the weight of each in the aggregate ATT:
 
-
-``` r
+```{r}
 result$sub
-#>   treatment_time          att         se       pval  jknife_se jknife_pval
-#> 1     1991-01-01  0.055335369 0.02220239 0.03429144         NA          NA
-#> 2     1993-01-01  0.050448902 0.01619045 0.01693908         NA          NA
-#> 3     1996-01-01  0.042411555 0.02557074 0.17253619         NA          NA
-#> 4     1997-01-01  0.060687925 0.02361468 0.03701201 0.03287562  0.07081863
-#> 5     1998-01-01  0.039813730 0.04066492 0.37251056 0.08133978  0.62664657
-#> 6     1999-01-01  0.001736223 0.00350574 0.70725580         NA          NA
-#> 7     2000-01-01 -0.025331744 0.03332034 0.58617931 0.09714446  0.79534580
-#>   ri_pval     weight
-#> 1  0.4475 0.20179564
-#> 2  0.5250 0.19153484
-#> 3  0.5625 0.07567336
-#> 4  0.2775 0.32107738
-#> 5  0.5925 0.10859342
-#> 6  0.9825 0.03548525
-#> 7  0.7750 0.06584010
 ```
 
 The ATT for each treated region in each period from its treatment time on, which is what
 every other estimate is computed from:
 
-
-``` r
+```{r}
 head(result$att_rt, 5)
-#>   region       gvar          t         g1 periods_post_treat         att
-#> 1     34 2000-01-01 2000-01-01 1999-01-01                  0 -0.04553384
-#> 2     57 1998-01-01 1998-01-01 1997-01-01                  0  0.05574994
-#> 3     57 1998-01-01 1999-01-01 1997-01-01                  1 -0.04536825
-#> 4     57 1998-01-01 2000-01-01 1997-01-01                  2 -0.13435968
-#> 5     58 1993-01-01 1993-01-01 1992-01-01                  0  0.03111759
-#>           se         pval n_t   n n_controls
-#> 1 0.01689269 1.023021e-02 127 257         41
-#> 2 0.01729917 2.527331e-03  37  72         41
-#> 3 0.01702960 1.107379e-02  34  69         41
-#> 4 0.01364157 2.987118e-12  25  60         41
-#> 5 0.01566898 5.392357e-02  58 103         41
 ```
 
 The estimates and standard errors are also available as named vectors:
 
-
-``` r
+```{r}
 coef(result)
-#> Aggregate ATT 
-#>    0.04624138
 stderror(result)
-#> Aggregate ATT 
-#>   0.007698811
 stderror(result, type = "jackknife")
-#> Aggregate ATT 
-#>    0.01235155
 coef(result, level = "sub")
-#>   1991-01-01   1993-01-01   1996-01-01   1997-01-01   1998-01-01   1999-01-01 
-#>  0.055335369  0.050448902  0.042411555  0.060687925  0.039813730  0.001736223 
-#>   2000-01-01 
-#> -0.025331744
 ```
 
 Finally, `as.data.frame()` collects every result in a single wide table, which can be written
 to a file, for example with `write.csv(as.data.frame(result), "results.csv")`:
 
-
-``` r
+```{r}
 names(as.data.frame(result))
-#>  [1] "treatment_time"        "att_cohort"            "agg_att"              
-#>  [4] "se_agg_att"            "pval_agg_att"          "jknifese_agg_att"     
-#>  [7] "jknifepval_agg_att"    "ri_pval_agg_att"       "nperm"                
-#> [10] "se_att_cohort"         "pval_att_cohort"       "jknifese_att_cohort"  
-#> [13] "jknifepval_att_cohort" "ri_pval_att_cohort"    "weights"              
-#> [16] "adoption"              "period"                "start_date"           
-#> [19] "end_date"
 ```
 
 ### Other aggregations
@@ -199,8 +118,7 @@ The `agg` argument controls how the ATTs for each treated region and period are 
 sub-aggregate ATTs (see [Aggregation](details.html#aggregation)). For example, `agg = "time"`
 groups them by the number of periods since treatment:
 
-
-``` r
+```{r}
 result_time <- didint(
   "coll", "state", "year", merit,
   treatment_times = treated_times,
@@ -213,28 +131,6 @@ result_time <- didint(
 )
 
 result_time$sub
-#>    periods_post_treat         att          se         pval  jknife_se
-#> 1                   0  0.03705083 0.027622807 2.126821e-01 0.03271854
-#> 2                   1  0.02158690 0.019073073 2.949959e-01 0.02316038
-#> 3                   2  0.04738397 0.023733618 9.287672e-02 0.02666128
-#> 4                   3  0.07080912 0.029034157 7.129901e-02 0.04186088
-#> 5                   4  0.10290139 0.036378679 1.055607e-01 0.04823975
-#> 6                   5  0.11087335 0.004480607 2.571305e-02 0.01609362
-#> 7                   6  0.06165314 0.021367818 2.123928e-01 0.03454814
-#> 8                   7  0.01441385 0.075828974 8.804156e-01 0.11406530
-#> 9                   8 -0.07335380 0.015486019 2.728489e-05         NA
-#> 10                  9  0.04360308 0.016952037 1.392648e-02         NA
-#>     jknife_pval ri_pval     weight
-#> 1  2.628632e-01  0.3025 0.25951261
-#> 2  3.557836e-01  0.5725 0.20051304
-#> 3  8.160866e-02  0.2275 0.17828132
-#> 4  9.695938e-02  0.1325 0.13894827
-#> 5  3.784614e-02  0.1100 0.05899957
-#> 6  8.942852e-09  0.1925 0.04745618
-#> 7  8.040098e-02  0.4250 0.04189825
-#> 8  8.999499e-01  0.8725 0.03762292
-#> 9            NA  0.4875 0.01752886
-#> 10           NA  0.7350 0.01923899
 ```
 
 ### Running `didint_plot()`
@@ -242,8 +138,7 @@ result_time$sub
 `didint_plot()` prepares the data for parallel trends plots and event study plots, and returns
 them as an object of class `didint_plot`. One call prepares the data for every kind of plot:
 
-
-``` r
+```{r}
 plot_data <- didint_plot(
   "coll", "state", "year", merit,
   treatment_times = treated_times,
@@ -251,21 +146,6 @@ plot_data <- didint_plot(
   covariates = c("asian", "black", "male")
 )
 plot_data
-#> DID-INT plot data
-#>   Outcome:          coll
-#>   Covariates:       asian, black, male
-#>   ccc options:      none, hom, time, region, add, int
-#>   Treated regions:  34 (2000), 57 (1998), 58 (1993), 59 (1997), 61 (1999), 64 (1996),
-#>                     71 (1991), 72 (1998), 85 (1997), 88 (2000)
-#>   Controls:         never-treated regions
-#>   Periods:          1 year, from 1989 to 2000
-#> 
-#> Tables of plot data, each drawn with plot(x, plot_type = ...) (see ?plot.didint_plot)
-#>   event          126 rows: ccc, time_since_treatment, y, se, ci_lower, ci_upper, ngroup
-#>   conditional    3060 rows: region, time, period, ccc, lambda, n
-#>   conditional2   23100 rows: region, time, period, ccc, delta, n, treated_region, base_period, treat_period
-#>   integrated     4620 rows: region, time, period, delta, n, treated_region_covars, treat_period
-#>   integrated2    4620 rows: region, time, period, delta, n, treated_region_covars, base_period, treat_period
 ```
 
 With ggplot2 installed, `plot(plot_data, plot_type = ...)` draws each of these: the
@@ -281,14 +161,8 @@ The `conditional` table has the mean outcome of each region and period, residual
 covariates as each `ccc` option other than `"int"` specifies (`lambda`), and the number of
 observations behind it (`n`). `"none"` is the option without covariates.
 
-
-``` r
+```{r}
 head(plot_data$conditional, 4)
-#>   region time period ccc    lambda  n
-#> 1     11 1989      0 hom 0.4678955 39
-#> 2     11 1990      1 hom 0.3169124 35
-#> 3     11 1991      2 hom 0.4459362 33
-#> 4     11 1992      3 hom 0.5799970 32
 ```
 
 How the series of a treated region changes over time relative to the series of its controls is
@@ -301,14 +175,8 @@ The `conditional2` table has those changes themselves: for each treated region
 (`treated_region`), the change in `lambda` of that region and of each of its control regions
 (`region`) since the period before its treatment (`base_period`).
 
-
-``` r
+```{r}
 head(plot_data$conditional2, 4)
-#>   region time period ccc      delta   n treated_region base_period treat_period
-#> 1     34 1989      0 hom 0.02092448 324             34          10           11
-#> 2     11 1989      0 hom 0.23695709  84             34          10           11
-#> 3     12 1989      0 hom 0.09242388  65             34          10           11
-#> 4     13 1989      0 hom 0.04038981  60             34          10           11
 ```
 
 #### Integrated parallel trends data
@@ -321,14 +189,8 @@ every region evaluated at the covariate means of `treated_region_covars`. `treat
 period in which that treated region is first treated, and `n` the number of observations of
 `region` in the two periods.
 
-
-``` r
+```{r}
 head(plot_data$integrated, 4)
-#>   region time period       delta   n treated_region_covars treat_period
-#> 1     34 1990      1 -0.07915233 375                    34           11
-#> 2     11 1990      1 -0.12594083  74                    34           11
-#> 3     12 1990      1  0.02230951  72                    34           11
-#> 4     13 1990      1 -0.16049467  64                    34           11
 ```
 
 The `integrated2` table has the same changes measured from the period before the treated
@@ -340,14 +202,8 @@ regions; `notyet = TRUE` adds the regions of later cohorts while they are not ye
 The `event` table has the treated-region means by period relative to treatment, with standard
 errors and confidence interval bounds.
 
-
-``` r
+```{r}
 head(plot_data$event, 4)
-#>   ccc time_since_treatment         y         se   ci_lower  ci_upper ngroup
-#> 1 add                  -11 0.5172800 0.10455204 -0.8111796 1.8457396      2
-#> 2 add                  -10 0.4391954 0.05496423  0.2027033 0.6756874      3
-#> 3 add                   -9 0.4721264 0.02897626  0.3916754 0.5525774      5
-#> 4 add                   -8 0.4382998 0.03012804  0.3645791 0.5120205      7
 ```
 
 The `ccc` column indicates which model was used (`"hom"`, `"time"`, `"region"`, `"add"`,
@@ -362,8 +218,7 @@ purely for illustration the ten treated regions are split here into two made-up 
 `"A"` and `"B"`, using the `treated_policies` argument (the `pvar` argument can be used
 instead when the policy is stored in a column of the data).
 
-
-``` r
+```{r}
 treated_policies <- c("A", "A", "B", "A", "B", "A", "B", "B", "A", "B")
 
 result_policy <- didint(
@@ -379,26 +234,6 @@ result_policy <- didint(
   nperm      = 399
 )
 result_policy
-#> DID-INT results
-#>   Outcome:          coll
-#>   Model:            Region-Varying DID-INT (ccc = "region")
-#>   Covariates:       male, asian, black
-#>   Aggregation:      "policy" (by policy)
-#>   Weighting:        "both"
-#>   Controls:         never-treated regions
-#>   Periods:          1 year, from 1989 to 2000
-#>   Standard errors:  HC1 (se) and jackknife (jknife_se)
-#>   Permutations:     399 (seed 1234)
-#> 
-#> Pooled ATT and ATT by policy
-#>    estimate      att        se       pval jknife_se jknife_pval ri_pval
-#>  Pooled ATT 0.046123 0.0074939 0.10253990  0.017809  1.2546e-02  0.1225
-#>    Policy A 0.038629 0.0198199 0.06905030  0.033741  2.5772e-01  0.2975
-#>    Policy B 0.053617 0.0124119 0.00025375  0.010284  3.5386e-06  0.2250
-#>  policy_weight
-#>             NA
-#>            0.5
-#>            0.5
 ```
 
 Setting `combine_policies = TRUE` also reports the pooled ATT across policies, here weighting
@@ -415,8 +250,7 @@ policy `"A"`, and every other cohort consists of a single region.
 
 Under `agg = "cohort"` there are seven cohort ATTs, whether or not policies are given:
 
-
-``` r
+```{r}
 result_cohort <- didint(
   "coll", "state", "year", merit,
   treatment_times  = treated_times,
@@ -430,20 +264,11 @@ result_cohort <- didint(
 )
 
 result_cohort$sub[, c("treatment_time", "att", "se", "jknife_se", "weight")]
-#>   treatment_time          att         se  jknife_se     weight
-#> 1     1991-01-01  0.055335369 0.02220239         NA 0.20179564
-#> 2     1993-01-01  0.050448902 0.01619045         NA 0.19153484
-#> 3     1996-01-01  0.042411555 0.02557074         NA 0.07567336
-#> 4     1997-01-01  0.060687925 0.02361468 0.03287562 0.32107738
-#> 5     1998-01-01  0.039813730 0.04066492 0.08133978 0.10859342
-#> 6     1999-01-01  0.001736223 0.00350574         NA 0.03548525
-#> 7     2000-01-01 -0.025331744 0.03332034 0.09714446 0.06584010
 ```
 
 Under `agg = "policy_cohort"` the cohorts are formed within each policy:
 
-
-``` r
+```{r}
 result_policy_cohort <- didint(
   "coll", "state", "year", merit,
   treatment_times  = treated_times,
@@ -456,43 +281,6 @@ result_policy_cohort <- didint(
   nperm      = 399
 )
 result_policy_cohort
-#> DID-INT results
-#>   Outcome:          coll
-#>   Model:            Region-Varying DID-INT (ccc = "region")
-#>   Covariates:       male, asian, black
-#>   Aggregation:      "policy_cohort" (by policy and treatment time)
-#>   Weighting:        "both"
-#>   Controls:         never-treated regions
-#>   Periods:          1 year, from 1989 to 2000
-#>   Standard errors:  HC1 (se) and jackknife (jknife_se)
-#>   Permutations:     399 (seed 1234)
-#> 
-#> ATT by policy
-#>  estimate      att        se       pval jknife_se jknife_pval ri_pval
-#>  Policy A 0.038629 0.0208515 0.16101261  0.033741  2.5772e-01  0.2975
-#>  Policy B 0.053617 0.0060607 0.00090142  0.010284  3.5386e-06  0.2250
-#> 
-#> Sub-aggregate ATTs by policy and treatment time (9)
-#>  policy treatment_time        att        se       pval jknife_se jknife_pval
-#>       A     1996-01-01  0.0424116 0.0255707 0.17253619        NA          NA
-#>       A     1997-01-01  0.0606879 0.0236147 0.03701201  0.032876    0.070819
-#>       A     1998-01-01 -0.0295705 0.0527826 0.63170257        NA          NA
-#>       A     2000-01-01 -0.0455338 0.0168927 0.01023021        NA          NA
-#>       B     1991-01-01  0.0553354 0.0222024 0.03429144        NA          NA
-#>       B     1993-01-01  0.0504489 0.0161905 0.01693908        NA          NA
-#>       B     1998-01-01  0.0819712 0.0533283 0.26408748        NA          NA
-#>       B     1999-01-01  0.0017362 0.0035057 0.70725580        NA          NA
-#>       B     2000-01-01  0.0696929 0.0168927 0.00018179        NA          NA
-#>  ri_pval   weight
-#>   0.5625 0.153779
-#>   0.2775 0.652476
-#>   0.8175 0.083406
-#>   0.7125 0.110339
-#>   0.4475 0.397306
-#>   0.5250 0.377104
-#>   0.3575 0.132997
-#>   0.9825 0.069865
-#>   0.5575 0.022727
 ```
 
 Comparing the two sets of results:
@@ -516,8 +304,7 @@ aggregate ATT does not depend on the `agg` option (see
 [Aggregate ATT Equivalency](details.html#aggregate-att-equivalency)). Running the staggered
 adoption example above with every (non-policy) `agg` option and the default weighting:
 
-
-``` r
+```{r}
 aggs <- c("cohort", "simple", "region", "rgt", "time", "calendar")
 
 results <- lapply(aggs, function(agg) {
@@ -536,13 +323,6 @@ results <- lapply(aggs, function(agg) {
 # The aggregate ATT and its inference, one row per agg option
 columns <- c("att", "se", "pval", "jknife_se", "jknife_pval", "ri_pval")
 data.frame(agg = aggs, do.call(rbind, lapply(results, function(result) result$agg[columns])))
-#>        agg        att          se         pval  jknife_se  jknife_pval ri_pval
-#> 1   cohort 0.04624138 0.007698811 9.592368e-04 0.01235155 0.0004690204   0.105
-#> 2   simple 0.04624138 0.010070990 6.486582e-05 0.01235155 0.0004690204   0.105
-#> 3   region 0.04624138 0.009552150 9.198241e-04 0.01235155 0.0004690204   0.130
-#> 4      rgt 0.04624138 0.011430662 2.318805e-04 0.01235155 0.0004690204   0.130
-#> 5     time 0.04624138 0.008733874 4.974711e-04 0.01235155 0.0004690204   0.105
-#> 6 calendar 0.04624138 0.007184110 1.200057e-04 0.01235155 0.0004690204   0.105
 ```
 
 The aggregate ATT (`att`) is identical in every row. Its HC standard error and p-value (`se`,
@@ -565,8 +345,7 @@ unless it is a policy aggregation, which gives an ATT for each policy. This exam
 two regions that adopted merit-aid programmes in 1998 along with the never-treated regions. A
 single treatment time applies to every treated region.
 
-
-``` r
+```{r}
 merit_common <- subset(merit, state %in% c(57, 72) | !(state %in% treated_regions))
 
 result_common <- didint(
@@ -579,20 +358,6 @@ result_common <- didint(
   nperm      = 399
 )
 result_common
-#> DID-INT results
-#>   Outcome:          coll
-#>   Model:            Homogeneous DID-INT (ccc = "hom")
-#>   Covariates:       male, asian, black
-#>   Adoption:         common (one regression on region and period effects)
-#>   Weighting:        "both"
-#>   Controls:         never-treated regions
-#>   Periods:          1 year, from 1989 to 2000
-#>   Standard errors:  HC1 (se) and jackknife (jknife_se)
-#>   Permutations:     399 (seed 1234)
-#> 
-#> Aggregate ATT
-#>       estimate      att       se    pval jknife_se jknife_pval ri_pval
-#>  Aggregate ATT 0.042832 0.033999 0.20838  0.031122     0.17603   0.345
 ```
 
 The `sub` and `att_rt` tables of the result are empty, and `result_common$specs$adoption` is
@@ -605,8 +370,7 @@ and time. Swapping `ccc = "hom"` for any of `"time"`, `"region"`, `"add"`, or `"
 whether covariate effects are allowed to vary by time, by region, additively by both, or
 interactively by both, respectively. For example:
 
-
-``` r
+```{r}
 result_common_int <- didint(
   "coll", "state", "year", merit_common,
   treated_regions = c(57, 72),
@@ -616,15 +380,8 @@ result_common_int <- didint(
   covariates = c("male", "asian", "black"),
   nperm      = 399
 )
-#> Warning: Under ccc = "int", the ATT estimate rests on the assumption that some
-#> covariates have no effect in 261 region-period cells: asian, black. These
-#> covariates do not vary within those cells, so their effects there cannot be
-#> estimated, yet the cells are evaluated at covariate means of the treated
-#> regions, where the covariates take other values.
 
 result_common_int$agg
-#>        estimate        att         se      pval  jknife_se jknife_pval ri_pval
-#> 1 Aggregate ATT 0.04304854 0.03135096 0.1703835 0.03607521   0.2394493  0.3325
 ```
 
 ## A single control region
@@ -635,8 +392,7 @@ an ATT is reported for each treated region in each period from its treatment tim
 only one control region, the usual standard error of each of these ATTs cannot be computed;
 setting `edgecase = TRUE` recovers it from the first-stage estimates instead.
 
-
-``` r
+```{r}
 merit_trio <- subset(merit, state %in% c(58, 71, 73))
 
 result_trio <- didint(
@@ -649,32 +405,8 @@ result_trio <- didint(
   agg        = "rgt",
   edgecase   = TRUE
 )
-#> Warning: Need at least 2 treated regions and 2 control regions to do jackknife
-#> procedure.
-#> Warning: 'nperm' was set to 999 but only 5 unique permutations exist.
-#> Setting 'nperm' to 5.
-#> Warning: 'nperm' is less than 399!
 
 result_trio$sub[, c("region", "t", "att", "se")]
-#>    region          t          att        se
-#> 1      58 1993-01-01  0.173456945 0.1413345
-#> 2      58 1994-01-01  0.149966686 0.1399303
-#> 3      58 1995-01-01  0.152524566 0.1423303
-#> 4      58 1996-01-01  0.140480088 0.1414030
-#> 5      58 1997-01-01  0.316994733 0.1394318
-#> 6      58 1998-01-01  0.331094365 0.1459599
-#> 7      58 1999-01-01  0.266864893 0.1397370
-#> 8      58 2000-01-01 -0.001743565 0.1430511
-#> 9      71 1991-01-01 -0.052589012 0.1363770
-#> 10     71 1992-01-01 -0.175693358 0.1335412
-#> 11     71 1993-01-01 -0.092596114 0.1304228
-#> 12     71 1994-01-01 -0.133946057 0.1340637
-#> 13     71 1995-01-01  0.055217122 0.1328456
-#> 14     71 1996-01-01 -0.028460590 0.1290060
-#> 15     71 1997-01-01  0.088656339 0.1324255
-#> 16     71 1998-01-01  0.107286053 0.1415907
-#> 17     71 1999-01-01 -0.109428970 0.1278509
-#> 18     71 2000-01-01 -0.142255193 0.1378642
 ```
 
 No p-value accompanies these standard errors, as the regression behind each ATT has no residual
@@ -721,35 +453,26 @@ in those two plots would not be its estimates.
 The event study plot shows the mean of the treated regions' covariate-adjusted outcomes by
 period relative to treatment, with its confidence interval, in one panel per `ccc` option.
 
-
-``` r
+```{r event, eval = has_ggplot2, fig.height = 5, fig.alt = "Event study, one panel per ccc option"}
 plot(plot_data, plot_type = "event")
 ```
-
-<img src="didint-event-1.png" alt="Event study, one panel per ccc option" width="100%" />
 
 A confidence interval is drawn where at least three treated regions are behind an estimate; the
 estimates without one are marked by squares. The `groupmin` argument changes that number. The
 `ccc` argument selects the options to show and `window` the periods:
 
-
-``` r
+```{r event-window, eval = has_ggplot2, fig.height = 3.2, fig.alt = "Event study under two ccc options, six periods before to four after treatment"}
 plot(plot_data, plot_type = "event", ccc = c("none", "int"), window = c(-6, 4))
 ```
-
-<img src="didint-event-window-1.png" alt="Event study under two ccc options, six periods before to four after treatment" width="100%" />
 
 With `treated_regions`, the means and intervals are computed for the selected regions only, and
 `weights = FALSE` weights the treated regions equally instead of by their numbers of
 observations:
 
-
-``` r
+```{r event-regions, eval = has_ggplot2, fig.height = 3.5, fig.alt = "Event study of four treated regions, weighted equally"}
 plot(plot_data, plot_type = "event", ccc = "region",
      treated_regions = c(57, 59, 72, 85), weights = FALSE, groupmin = 2)
 ```
-
-<img src="didint-event-regions-1.png" alt="Event study of four treated regions, weighted equally" width="100%" />
 
 ### Conditional parallel trends plots
 
@@ -764,30 +487,21 @@ By default there is one panel per `ccc` option, including `"none"` for the unadj
 with a line for every region. Each treated region has its own colour and the never-treated
 regions are grey.
 
-
-``` r
+```{r conditional, eval = has_ggplot2, fig.height = 5.5, fig.alt = "Conditional parallel trends, one panel per ccc option"}
 plot(plot_data)
 ```
 
-<img src="didint-conditional-1.png" alt="Conditional parallel trends, one panel per ccc option" width="100%" />
-
 The `ccc` and `treated_regions` arguments select the options and the treated regions to show.
 
-
-``` r
+```{r conditional-one, eval = has_ggplot2, fig.height = 5.5, fig.alt = "Conditional parallel trends of treated region 72"}
 plot(plot_data, treated_regions = 72)
 ```
 
-<img src="didint-conditional-one-1.png" alt="Conditional parallel trends of treated region 72" width="100%" />
-
 Three treated regions under two of the options:
 
-
-``` r
+```{r conditional-some, eval = has_ggplot2, fig.height = 3.5, fig.alt = "Conditional parallel trends of three treated regions under two ccc options"}
 plot(plot_data, ccc = c("none", "region"), treated_regions = c(71, 58, 64))
 ```
-
-<img src="didint-conditional-some-1.png" alt="Conditional parallel trends of three treated regions under two ccc options" width="100%" />
 
 #### Outcome means, one panel per treated region
 
@@ -796,45 +510,33 @@ per treated region; `ccc` selects the options, here a single one. Each panel com
 treated region with the average of its control regions. Parallel trends under that option means
 that the two lines move in parallel before the dotted line.
 
-
-``` r
+```{r conditional-region, eval = has_ggplot2, fig.height = 6, fig.alt = "Conditional parallel trends, one panel per treated region"}
 plot(plot_data, facet = "region", ccc = "region")
 ```
-
-<img src="didint-conditional-region-1.png" alt="Conditional parallel trends, one panel per treated region" width="100%" />
 
 The average weights the control regions by their numbers of observations; `weights = FALSE`
 weights them equally. `controls = "separate"` draws a line for each control region instead of
 their average:
 
-
-``` r
+```{r conditional-region-separate, eval = has_ggplot2, fig.height = 3.5, fig.alt = "Conditional parallel trends of two treated regions with each control region"}
 plot(plot_data, facet = "region", ccc = "region", controls = "separate",
      treated_regions = c(71, 58))
 ```
 
-<img src="didint-conditional-region-separate-1.png" alt="Conditional parallel trends of two treated regions with each control region" width="100%" />
-
 `ncols` sets the number of columns of panels, here for three selected regions:
 
-
-``` r
+```{r conditional-region-column, eval = has_ggplot2, fig.height = 7, fig.alt = "Conditional parallel trends of three treated regions in one column"}
 plot(plot_data, facet = "region", ccc = "hom", weights = FALSE,
      treated_regions = c(71, 64, 72), ncols = 1)
 ```
 
-<img src="didint-conditional-region-column-1.png" alt="Conditional parallel trends of three treated regions in one column" width="100%" />
-
 With several `ccc` options (or without `ccc`, which shows them all), each treated region has a
 row of panels, one per option:
 
-
-``` r
+```{r conditional-region-ccc, eval = has_ggplot2, fig.alt = "Conditional parallel trends of two treated regions under three ccc options"}
 plot(plot_data, facet = "region", ccc = c("hom", "region", "add"),
      treated_regions = c(71, 72))
 ```
-
-<img src="didint-conditional-region-ccc-1.png" alt="Conditional parallel trends of two treated regions under three ccc options" width="100%" />
 
 #### Changes since the pre-treatment period
 
@@ -843,12 +545,9 @@ pre-treatment period with the average change of its control regions over the sam
 `plot_type = "conditional2"` draws exactly those changes, one panel per treated region and `ccc`
 option. Both lines are zero in the pre-treatment period. Here under a single option:
 
-
-``` r
+```{r conditional2, eval = has_ggplot2, fig.height = 6, fig.alt = "Conditional parallel trends as changes since the pre-treatment period"}
 plot(plot_data, plot_type = "conditional2", ccc = "region")
 ```
-
-<img src="didint-conditional2-1.png" alt="Conditional parallel trends as changes since the pre-treatment period" width="100%" />
 
 - In a treated period, the gap between the two lines is the ATT that `didint()` estimates for
   that region and period.
@@ -860,22 +559,16 @@ plot(plot_data, plot_type = "conditional2", ccc = "region")
 Without `ccc`, every option is shown, with a row of panels per treated region and a column per
 option. For one treated region this compares the options side by side:
 
-
-``` r
+```{r conditional2-ccc, eval = has_ggplot2, fig.height = 3, fig.alt = "Changes since the pre-treatment period of treated region 72 under each ccc option"}
 plot(plot_data, plot_type = "conditional2", treated_regions = 72)
 ```
 
-<img src="didint-conditional2-ccc-1.png" alt="Changes since the pre-treatment period of treated region 72 under each ccc option" width="100%" />
-
 `controls = "separate"` draws each control region, here for one treated region:
 
-
-``` r
+```{r conditional2-separate, eval = has_ggplot2, fig.alt = "Changes since the pre-treatment period of treated region 72 and of each of its control regions"}
 plot(plot_data, plot_type = "conditional2", ccc = "region",
      controls = "separate", treated_regions = 72)
 ```
-
-<img src="didint-conditional2-separate-1.png" alt="Changes since the pre-treatment period of treated region 72 and of each of its control regions" width="100%" />
 
 #### Not-yet-treated regions as controls
 
@@ -884,8 +577,7 @@ with `notyet = TRUE` adds the regions of later cohorts while they are not yet tr
 `didint()` does with the same argument. A not-yet-treated region is a control up to the period
 before its own treatment.
 
-
-``` r
+```{r notyet, eval = has_ggplot2, fig.height = 3.5, fig.alt = "Changes since the pre-treatment period with not-yet-treated control regions"}
 plot_notyet <- didint_plot(
   "coll", "state", "year", merit,
   treatment_times = treated_times,
@@ -897,8 +589,6 @@ plot_notyet <- didint_plot(
 plot(plot_notyet, plot_type = "conditional2", ccc = "region",
      controls = "separate", treated_regions = c(71, 64))
 ```
-
-<img src="didint-notyet-1.png" alt="Changes since the pre-treatment period with not-yet-treated control regions" width="100%" />
 
 ### Integrated parallel trends plots
 
@@ -914,24 +604,18 @@ close to each other in the periods before the dotted line, integrated parallel t
 plausible for that region. Under staggered adoption, the gap between them in the period at the
 dotted line is the ATT that `didint()` estimates for that region's first treated period.
 
-
-``` r
+```{r integrated, eval = has_ggplot2, fig.height = 6, fig.alt = "Integrated parallel trends, changes since the previous period"}
 plot(plot_data, plot_type = "integrated")
 ```
-
-<img src="didint-integrated-1.png" alt="Integrated parallel trends, changes since the previous period" width="100%" />
 
 As for the conditional plots, `weights = FALSE` weights the control regions equally,
 `controls = "separate"` draws each control region, and `notyet = TRUE` in `didint_plot()` adds
 the not-yet-treated regions to the controls:
 
-
-``` r
+```{r integrated-separate, eval = has_ggplot2, fig.height = 3.5, fig.alt = "Integrated parallel trends of two treated regions with each control region"}
 plot(plot_data, plot_type = "integrated", controls = "separate",
      treated_regions = c(71, 58))
 ```
-
-<img src="didint-integrated-separate-1.png" alt="Integrated parallel trends of two treated regions with each control region" width="100%" />
 
 #### Changes since the pre-treatment period, integrated
 
@@ -939,30 +623,16 @@ plot(plot_data, plot_type = "integrated", controls = "separate",
 pre-treatment period of the treated region (as opposed to just measuring the change from the
 prior period), as `didint()` measures it. Both lines are zero in that period.
 
-
-``` r
+```{r integrated2, eval = has_ggplot2, fig.height = 6, fig.alt = "Integrated parallel trends, changes since the pre-treatment period"}
 plot(plot_data, plot_type = "integrated2")
 ```
-
-<img src="didint-integrated2-1.png" alt="Integrated parallel trends, changes since the pre-treatment period" width="100%" />
 
 As in `"conditional2"`, the gap between the two lines is the ATT that `didint()` estimates in a
 treated period, and a placebo estimate before treatment. The data behind this plot are in
 `plot_data$integrated2`:
 
-
-``` r
+```{r}
 head(plot_data$integrated2, 4)
-#>   region time period      delta   n treated_region_covars base_period
-#> 1     34 1989      0 0.01914377 324                    34          10
-#> 2     11 1989      0 0.22308453  84                    34          10
-#> 3     12 1989      0 0.06276559  65                    34          10
-#> 4     13 1989      0 0.09131531  60                    34          10
-#>   treat_period
-#> 1           11
-#> 2           11
-#> 3           11
-#> 4           11
 ```
 
 ### Saving and customising a plot
@@ -973,16 +643,12 @@ leaves the title out), and `theme` takes a ggplot2 theme that replaces the defau
 of the figure is that of the device it is drawn on; the `size` argument tells `plot()` the
 intended size, so that it can choose the number of date labels and lay out the legend to fit.
 
-
-``` r
+```{r custom, eval = has_ggplot2, fig.height = 3.5, fig.alt = "An integrated parallel trends plot with a title of its own"}
 figure <- plot(plot_data, plot_type = "integrated2", treated_regions = c(72, 57),
                title = "Merit aid and college attendance", size = c(7, 3.5))
 figure
 ```
 
-<img src="didint-custom-1.png" alt="An integrated parallel trends plot with a title of its own" width="100%" />
-
-
-``` r
+```{r, eval = FALSE}
 ggplot2::ggsave("trends.png", figure, width = 7, height = 3.5)
 ```
