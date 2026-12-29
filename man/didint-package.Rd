@@ -32,6 +32,7 @@ treated clusters". \doi{10.1016/j.jeconom.2020.04.024}
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://ebjamieson97.github.io/didintR/}
   \item \url{https://github.com/ebjamieson97/didintR}
   \item Report bugs at \url{https://github.com/ebjamieson97/didintR/issues}
 }

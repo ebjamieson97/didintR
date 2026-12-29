@@ -1,15 +1,49 @@
+url: https://ebjamieson97.github.io/didintR/
+
 template:
   bootstrap: 5
   math-rendering: mathjax
 
+navbar:
+  structure:
+    left: [reference, details, examples, plotting, news]
+    right: [search, github]
+  components:
+    reference:
+      text: Functions
+      href: reference/index.html
+    details:
+      text: Details
+      href: articles/details.html
+    examples:
+      text: Examples
+      href: articles/didint.html
+    plotting:
+      text: Plotting Examples
+      href: articles/didint.html#plotting-examples
+
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - details
+  - didint
+
 reference:
-- title: Estimation
+- title: "`didint()` - Estimate ATT"
+  desc: >
+    Estimates the ATT while adjusting for covariates that may vary by region, time, or both.
+    The result prints a summary, stores the estimates as data frames, and gives them as vectors
+    or as one wide table.
   contents:
   - didint
   - print.didint
   - coef.didint
   - as.data.frame.didint
-- title: Plots
+- title: "`didint_plot()` - Parallel Trends and Event Study Plots"
+  desc: >
+    Prepares the data for parallel trends plots and event study plots, which `plot()` draws
+    with ggplot2.
   contents:
   - didint_plot
   - plot.didint_plot
