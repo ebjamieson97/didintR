@@ -4,7 +4,9 @@
 # didint
 
 <!-- badges: start -->
+[![R-CMD-check](https://github.com/ebjamieson97/didintR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ebjamieson97/didintR/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/ebjamieson97/didintR/graph/badge.svg)](https://app.codecov.io/gh/ebjamieson97/didintR)
+[![CRAN status](https://www.r-pkg.org/badges/version/didint)](https://CRAN.R-project.org/package=didint)
 <!-- badges: end -->
 
 Integrated difference-in-differences!
