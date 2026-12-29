@@ -33,7 +33,7 @@ Integrated difference-in-differences!
 - `didint()`, which is used for estimating the average effect of treatment on the treated (ATT) while accounting for various violations of the common causal covariates (CCC) assumption
 - `didint_plot()`, which prepares and draws parallel trends plots that help determine which CCC violation should be accounted for when using `didint()`, as well as event study plots. The plots are drawn with [ggplot2](https://ggplot2.tidyverse.org); the data behind them are returned as well, for use with any other plotting package.
 
-To learn more about the common causal covariates assumption and integrated difference-in-differences please see [Karim & Webb (2025)](https://arxiv.org/abs/2412.14447).
+To learn more about the common causal covariates assumption and integrated difference-in-differences please see [Karim & Webb (2026)](https://arxiv.org/abs/2412.14447).
 
 **didintR** is a native R version of the Julia package [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl), with the same functions, arguments and results. It does not need Julia.
 
@@ -151,5 +151,5 @@ There are more options: selecting treated regions and `ccc` options, one panel p
 
 ## Citations
 
-- Karim & Webb (2025). ["Good Controls Gone Bad: Difference-in-Differences with Covariates".](https://arxiv.org/abs/2412.14447)
+- Karim & Webb (2026). ["Good Controls Gone Bad: Difference-in-Differences with Covariates".](https://arxiv.org/abs/2412.14447)
 - MacKinnon & Webb (2020). ["Randomization inference for difference-in-differences with few treated clusters".](https://doi.org/10.1016/j.jeconom.2020.04.024)

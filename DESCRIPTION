@@ -4,7 +4,7 @@ Version: 1.0.0
 Authors@R: 
     person("Eric", "Jamieson", email = "ericbrucejamieson@gmail.com", role = c("aut", "cre", "cph"))
 Description: Implements integrated difference-in-differences (DID-INT), a method
- developed by Karim and Webb (2025) <doi:10.48550/arXiv.2412.14447>. Allows for
+ developed by Karim and Webb (2026) <doi:10.48550/arXiv.2412.14447>. Allows for
  unbiased estimation of the average effect of treatment on the treated (ATT) in
  cases when the common causal covariates assumption is violated, that is, when
  the effects of covariates on the outcome vary by region, time, or both.

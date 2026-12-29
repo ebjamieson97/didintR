@@ -27,7 +27,7 @@ Integrated difference-in-differences!
 
 To learn more about the common causal covariates assumption and
 integrated difference-in-differences please see [Karim & Webb
-(2025)](https://arxiv.org/abs/2412.14447).
+(2026)](https://arxiv.org/abs/2412.14447).
 
 **didintR** is a native R version of the Julia package
 [DiDInt.jl](https://github.com/ebjamieson97/DiDInt.jl), with the same
@@ -245,7 +245,7 @@ not-yet-treated regions as controls. They are shown in
 
 ## Citations
 
--   Karim & Webb (2025). ["Good Controls Gone Bad:
+-   Karim & Webb (2026). ["Good Controls Gone Bad:
     Difference-in-Differences with
     Covariates".](https://arxiv.org/abs/2412.14447)
 -   MacKinnon & Webb (2020). ["Randomization inference for

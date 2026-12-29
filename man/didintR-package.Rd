@@ -7,7 +7,7 @@
 \title{didintR: Integrated Difference-in-Differences}
 \description{
 Implements integrated difference-in-differences (DID-INT), a method developed by Karim &
-Webb (2025), which allows for unbiased estimation of the average effect of treatment on the
+Webb (2026), which allows for unbiased estimation of the average effect of treatment on the
 treated (ATT) when the effects of covariates on the outcome vary by region, time, or both.
 }
 \details{
@@ -24,7 +24,7 @@ its computation. The package is a native version of the Julia package
 \href{https://github.com/ebjamieson97/DiDInt.jl}{DiDInt.jl}.
 }
 \references{
-Karim & Webb (2025). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
+Karim & Webb (2026). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
 \url{https://arxiv.org/abs/2412.14447}
 
 MacKinnon & Webb (2020). "Randomization inference for difference-in-differences with few

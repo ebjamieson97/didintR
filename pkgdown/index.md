@@ -8,7 +8,7 @@
 
 Welcome to the **didintR** documentation!
 
-**didintR** is a package for implementing integrated difference-in-differences (DID-INT), a method developed by [Karim & Webb (2025)](https://doi.org/10.48550/arXiv.2412.14447). **didintR** allows for unbiased estimation of the average effect of treatment on the treated (ATT) in cases when the common causal covariates (CCC) assumption is violated. That is, it allows for unbiased estimation of the ATT when the effects of covariates on the outcome of interest vary by region, time, or both. Further, **didintR** works for both staggered adoption and common adoption scenarios (assuming that once treated, always treated), and can report separate ATTs for each policy when treated regions adopt different policies.
+**didintR** is a package for implementing integrated difference-in-differences (DID-INT), a method developed by [Karim & Webb (2026)](https://doi.org/10.48550/arXiv.2412.14447). **didintR** allows for unbiased estimation of the average effect of treatment on the treated (ATT) in cases when the common causal covariates (CCC) assumption is violated. That is, it allows for unbiased estimation of the ATT when the effects of covariates on the outcome of interest vary by region, time, or both. Further, **didintR** works for both staggered adoption and common adoption scenarios (assuming that once treated, always treated), and can report separate ATTs for each policy when treated regions adopt different policies.
 
 **didintR** introduces two functions: one for estimation (`didint()`), and one for parallel trends and event study plots (`didint_plot()`). The syntax for these functions can be found [here](reference/index.html).
 

@@ -82,7 +82,7 @@ depend on a dropped covariate.}
 \item{ccc}{Which version of DID-INT to use, that is, how the effects of the covariates may
 vary: \code{"hom"} (not at all), \code{"time"} (by period), \code{"region"} (by region), \code{"add"} (by region
 plus by period) or \code{"int"} (by region-period cell). The long differences are the integrated
-ones of Karim & Webb (2025, eqs. 46-47): the change in a region's covariate slopes is
+ones of Karim & Webb (2026, eqs. 46-47): the change in a region's covariate slopes is
 evaluated at the treated region's covariate means. That covariate term cancels in every
 ATT(r,t) except under \code{"int"}, so only \code{"int"} estimates with covariates depend on it.}
 
@@ -208,7 +208,7 @@ time.
 }
 \details{
 Under staggered adoption (treated regions with different treatment times) the estimator of
-Karim & Webb (2025) is computed in five steps:
+Karim & Webb (2026) is computed in five steps:
 \enumerate{
 \item First stage: a covariate-adjusted mean of the outcome, \code{lambda(r,t)}, is estimated for
 every region \code{r} and period \code{t}, with the covariate effects restricted as the \code{ccc}
@@ -231,7 +231,7 @@ region effects, period effects and the treatment indicator, and the coefficient 
 treatment indicator is the ATT. It compares the periods from treatment on with all the
 pre-treatment periods, instead of with the period just before treatment. Under \code{ccc = "int"}
 with covariates the regression uses each cell's fitted outcome at covariate means of the
-treated regions, which keeps the integration of Karim & Webb (2025). There are no ATT(r,t)'s
+treated regions, which keeps the integration of Karim & Webb (2026). There are no ATT(r,t)'s
 and no sub-aggregate ATTs: the result is the aggregate ATT or, with a policy aggregation, the
 ATT of each policy, from one such regression per policy on that policy's treated regions and
 the controls.
@@ -310,7 +310,7 @@ didint("y", "region", "year", data,
        nperm = 399, seed = 1)
 }
 \references{
-Karim & Webb (2025). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
+Karim & Webb (2026). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
 \url{https://arxiv.org/abs/2412.14447}
 
 Karim, Webb, Austin & Strumpf (2026). "Difference-in-Differences with Unpoolable Data".

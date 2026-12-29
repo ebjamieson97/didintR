@@ -78,7 +78,7 @@
 #' @returns A ggplot object, to which other ggplot2 components can be added.
 #'
 #' @references
-#' Karim & Webb (2025). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
+#' Karim & Webb (2026). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
 #' <https://arxiv.org/abs/2412.14447>
 #'
 #' @examplesIf requireNamespace("ggplot2", quietly = TRUE)

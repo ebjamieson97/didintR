@@ -33,7 +33,7 @@ test_that("an ATT(r,t) is weighted by n_{r,t} under att/both and by 1 under diff
 })
 
 test_that("under att/both the aggregate ATT is the same for every agg", {
-  # Karim & Webb (2025, eq. 49) with the weights of eq. 84
+  # Karim & Webb (2026, eq. 49) with the weights of eq. 84
   data <- small_panel(STAGGERED, effect = 1, noise = 0.3)
   for (weighting in c("att", "both")) for (notyet in c(FALSE, TRUE)) {
     agg_atts <- vapply(AGGS, function(agg) {

@@ -4,7 +4,7 @@ bibentry(bibtype = "Article",
          title = "Good Controls Gone Bad: Difference-in-Differences with Covariates",
          author = c(person("Sunny", "Karim"),
                     person("Matthew D.", "Webb")),
-         year = "2025",
+         year = "2026",
          journal = "arXiv preprint arXiv:2412.14447",
          url = "https://arxiv.org/abs/2412.14447",
          header = "To cite the DID-INT paper, please use:\n"

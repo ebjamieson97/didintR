@@ -10,7 +10,7 @@
 # per deleted region, once per permutation of the treatment assignment. Every estimate is #
 # a weighted mean of ATT(r,t)'s, and for any assignment of treatment times to regions     #
 #   ATT(r,t) = Delta_{r,t} - sum_c v_c Delta_{c->r,t} / sum_c v_c                         #
-# (Karim & Webb 2025, eq. 48) is built from first-stage quantities that do not depend on  #
+# (Karim & Webb 2026, eq. 48) is built from first-stage quantities that do not depend on  #
 # the assignment: the lambdas, the slopes and the covariate means. The engine stores      #
 # those once, as (region x cell) matrices, and evaluates all assignments at once: one row #
 # of the assignment matrix `L` per assignment. One matrix product gives the control means #
@@ -37,7 +37,7 @@ build_engine <- function(long_diffs, cells, regions, weighting, integration = NU
   # differences of every region in every cell. Entries without a long difference are zero and
   # flagged in `valid`:
   #   cohort, period  period codes of each cell's cohort g and period t
-  #   Dint            a region's own integrated long difference (Karim & Webb 2025, eq. 46)
+  #   Dint            a region's own integrated long difference (Karim & Webb 2026, eq. 46)
   #   Xb              R x K x p array: covariate means xbar_{r,t}
   #   U               weight u of a region's ATT(r,t) in its sub-aggregate
   #   NT              n_{r,t}, which weight the sub-aggregates in the aggregate
@@ -251,7 +251,7 @@ control_means <- function(engine, L, active, use_pre_controls) {
   # controls: the never-treated regions and, with use_pre_controls, the regions not yet treated
   # at t. The control mean for a treated region r is a + bb' xbar_{r,t}: a is the weighted mean of
   # the controls' intercept differences, bb that of their slope differences, so integrating
-  # over r's covariates (Karim & Webb 2025, eq. 47) costs one more product. `active` switches
+  # over r's covariates (Karim & Webb 2026, eq. 47) costs one more product. `active` switches
   # regions off as treated regions and as controls (the jackknife deletions).
   # Returns `weight`, the sum of the control weights (0 without any control), `a`, both B x K, and
   # `bb`, B x K x p.

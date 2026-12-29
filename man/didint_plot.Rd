@@ -140,7 +140,7 @@ ggplot2.
 }
 \details{
 \code{didint_plot()} prepares the data for five kinds of plots (the \code{plot_type} argument), all from
-the first-stage estimates \code{lambda(r,t)} of Karim & Webb (2025, eq. 45), the mean of the outcome
+the first-stage estimates \code{lambda(r,t)} of Karim & Webb (2026, eq. 45), the mean of the outcome
 for each region and period, adjusted for covariates as each \code{ccc} option specifies and
 estimated on all regions as in \code{\link[=didint]{didint()}}:
 \itemize{
@@ -151,7 +151,7 @@ control regions since the period before the treated region's treatment (the pre-
 period). These are the differences from which \code{didint()} computes its estimates under
 staggered adoption.
 \item \code{"integrated"}: integrated parallel trends (\code{ccc = "int"}), the diagnostic of Karim & Webb
-(2025, eqs. 36-38). The outcome is regressed on the covariates separately in every
+(2026, eqs. 36-38). The outcome is regressed on the covariates separately in every
 region-period cell. For each treated region, the change from one period to the next in the
 predicted outcome is computed for that region and for its control regions, all evaluated at
 the treated region's covariate means in the later period.
@@ -190,7 +190,7 @@ head(trends$conditional)
 head(trends$event)
 }
 \references{
-Karim & Webb (2025). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
+Karim & Webb (2026). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
 \url{https://arxiv.org/abs/2412.14447}
 }
 \seealso{

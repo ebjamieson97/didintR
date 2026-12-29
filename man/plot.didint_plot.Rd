@@ -123,6 +123,6 @@ plot(trends, plot_type = "integrated", treated_regions = c("a", "c"))
 \dontshow{\}) # examplesIf}
 }
 \references{
-Karim & Webb (2025). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
+Karim & Webb (2026). "Good Controls Gone Bad: Difference-in-Differences with Covariates".
 \url{https://arxiv.org/abs/2412.14447}
 }
