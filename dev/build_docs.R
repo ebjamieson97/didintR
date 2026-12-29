@@ -1,6 +1,7 @@
 # Rebuilds the help pages, README.md and the examples vignette (vignettes/didint.Rmd, from
 # didint.Rmd.orig). The examples vignette is computed here and not when the package is checked,
-# because its data are read from the internet. From the package folder:
+# because its data are read from the internet. The packages roxygen2, ragg and magick are needed.
+# From the package folder:
 #   Rscript dev/build_docs.R [path of a local copy of merit.csv, to use instead of the download]
 local_copy <- commandArgs(TRUE)[1]
 roxygen2::roxygenise(".", load_code = "source")
@@ -20,3 +21,14 @@ owd <- setwd("vignettes")
 knitr::knit("didint.Rmd.orig", "didint.Rmd", quiet = TRUE, envir = globalenv())
 setwd(owd)
 rmarkdown::render("README.Rmd", output_options = list(html_preview = FALSE), quiet = TRUE, envir = globalenv())
+
+# The figures are stored with 256 colours (in sRGB, or they come out darker), which more than halves their size: with full colours
+# the package is larger than the 5 MB that CRAN allows
+if (requireNamespace("magick", quietly = TRUE)) {
+  for (file in Sys.glob(c("vignettes/didint-*.png", "man/figures/README-*.png"))) {
+    image <- magick::image_quantize(magick::image_read(file), max = 256, colorspace = "sRGB", dither = FALSE)
+    magick::image_write(image, file, format = "png8")
+  }
+} else {
+  warning("Install the package magick and run this again: without it the figures are too large for CRAN.")
+}

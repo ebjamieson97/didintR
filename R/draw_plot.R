@@ -24,7 +24,7 @@
 #' The control regions of a treated region are the never-treated regions and, if `didint_plot()`
 #' was called with `notyet = TRUE`, the regions of later cohorts while they are not yet treated,
 #' as in [didint()]. Panels of treated regions are ordered from the earliest treated region to the
-#' latest. A dashed vertical line marks the first treated period.
+#' latest. A dotted vertical line marks the first treated period.
 #'
 #' In the plots of `"conditional2"` and `"integrated2"` both lines are zero in the pre-treatment
 #' period. The gap between them is the treated region's ATT in each treated period, as `didint()`
@@ -144,24 +144,26 @@ plot.didint_plot <- function(x,
 SERIES_COLORS <- c("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948",
                    "#8c5a2b", "#12a5c9", "#9a9c00", "#a23b8f", "#0d366b", "#7ac74f", "#7b1f1f", "#00695c")
 SERIES_LINETYPES <- c("solid", "dashed", "dotdash")
-ESTIMATE_COLOR <- "#1f1f1d"
-ESTIMATE_BAND_COLOR <- "#2a78d6"
-CONTROL_COLOR <- "#b9b8b0"
-CONTROL_MEAN_COLOR <- "#52514e"
-TREATMENT_LINE_COLOR <- "#1f1f1d"
-TEXT_COLOR <- "#0b0b0b"
-SECONDARY_TEXT_COLOR <- "#52514e"
-AXIS_COLOR <- "#898781"
-GRID_COLOR <- "#e6e5df"
-STRIP_COLOR <- "#ecebe6"
+ESTIMATE_COLOR <- "black"
+ESTIMATE_BAND_COLOR <- "steelblue"
+CONTROL_COLOR <- "grey75"
+CONTROL_MEAN_COLOR <- "grey30"
+TREATMENT_LINE_COLOR <- "black"
+TEXT_COLOR <- "black"
+SECONDARY_TEXT_COLOR <- "grey30"
+AXIS_COLOR <- "grey20"
+GRID_COLOR <- "grey92"
+STRIP_COLOR <- "grey85"
 
 # Widths of the lines (treated regions, estimates and averages; single regions; control
-# regions; the reference lines) and of the bar of a single confidence interval
-LINE_WIDTH <- 0.7
-REGION_LINE_WIDTH <- 0.42
-CONTROL_LINE_WIDTH <- 0.35
-TREATMENT_LINE_WIDTH <- 0.55
+# regions; the reference lines) and of the bar of a single confidence interval, and the size
+# of the markers
+LINE_WIDTH <- 0.9
+REGION_LINE_WIDTH <- 0.7
+CONTROL_LINE_WIDTH <- 0.4
+TREATMENT_LINE_WIDTH <- 0.7
 INTERVAL_BAR_WIDTH <- 3.5
+MARKER_SIZE <- 2.3
 
 # The colour of the coloured line number `index`, and its line type: when there are more
 # lines than colours, the colours are used again with another type
@@ -172,28 +174,31 @@ series_linetype <- function(index) {
 
 didint_theme <- function() {
 
-  # The default look: white panels with a light grid and a frame, and a shaded strip with the
-  # title above each panel
+  # The default look, that of the plots of didintrjl: white panels with a dark frame and light
+  # horizontal grid lines, and a grey strip with the title in bold above each panel
   element_text <- ggplot2::element_text
   element_line <- ggplot2::element_line
   element_rect <- ggplot2::element_rect
-  ggplot2::theme_bw(base_size = 11) +
+  ggplot2::theme_bw(base_size = 12) +
     ggplot2::theme(
       text = element_text(colour = TEXT_COLOR),
       plot.title.position = "panel",
-      panel.grid.major = element_line(colour = GRID_COLOR, linewidth = 0.35),
+      panel.grid.major.y = element_line(colour = GRID_COLOR, linewidth = 0.5),
+      panel.grid.major.x = ggplot2::element_blank(),
       panel.grid.minor = ggplot2::element_blank(),
-      panel.border = element_rect(colour = AXIS_COLOR, fill = NA, linewidth = 0.35),
+      panel.border = element_rect(colour = AXIS_COLOR, fill = NA, linewidth = 0.5),
       panel.spacing = ggplot2::unit(9, "pt"),
-      axis.ticks = element_line(colour = AXIS_COLOR, linewidth = 0.35),
-      axis.text = element_text(colour = SECONDARY_TEXT_COLOR, size = 9),
-      strip.background = element_rect(fill = STRIP_COLOR, colour = AXIS_COLOR, linewidth = 0.35),
+      axis.ticks = element_line(colour = AXIS_COLOR, linewidth = 0.5),
+      axis.text = element_text(colour = SECONDARY_TEXT_COLOR, size = 10),
+      axis.title.x = element_text(margin = ggplot2::margin(t = 7)),
+      axis.title.y = element_text(margin = ggplot2::margin(r = 7)),
+      strip.background = element_rect(fill = STRIP_COLOR, colour = AXIS_COLOR, linewidth = 0.5),
       strip.text = element_text(face = "bold", size = 9, colour = TEXT_COLOR),
       legend.position = "bottom",
-      legend.text = element_text(size = 9),
-      legend.title = element_text(size = 9, face = "bold"),
+      legend.text = element_text(size = 10),
+      legend.title = element_text(size = 10, face = "bold"),
       legend.key = ggplot2::element_blank(),
-      legend.key.width = ggplot2::unit(20, "pt"),
+      legend.key.width = ggplot2::unit(24, "pt"),
       legend.key.height = ggplot2::unit(14, "pt"),
       legend.margin = ggplot2::margin(0, 0, 0, 0))
 }
@@ -208,7 +213,7 @@ MAX_POINTS_WITH_MARKERS <- 30
 
 # Size of the title (in points), and the width of a character of it relative to that size
 # (an estimate for the bold font, used to make the title fit the figure)
-TITLE_FONTSIZE <- 12
+TITLE_FONTSIZE <- 13
 TITLE_CHARACTER_WIDTH <- 0.6
 
 # A legend with more entries than this is not drawn, and the number of entries on a row of it
@@ -217,8 +222,8 @@ LEGEND_ENTRIES_PER_ROW <- 7
 
 # Estimated width (in points) of an entry of the legend: its mark and gaps, and each
 # character of its label
-LEGEND_MARK_WIDTH <- 36
-LEGEND_CHARACTER_WIDTH <- 4.7
+LEGEND_MARK_WIDTH <- 40
+LEGEND_CHARACTER_WIDTH <- 5.2
 
 # Width of the figure (in inches) when `size` is not given: that of R's default device
 DEFAULT_WIDTH <- 7
@@ -279,10 +284,10 @@ draw_layout <- function(layout, ncols, size, theme) {
 wrap_panel_title <- function(title, width) {
 
   # The title of a panel, on as many lines as it needs in a panel of that width (in points);
-  # a title that does not fit on one line is first split between the region and the ccc option
-  characters <- max(8, floor(width / 5.2))
+  # a title that does not fit on one line is first split before the ccc option
+  characters <- max(8, floor(width / 4.8))
   if (nchar(title) > characters) {
-    title <- strsplit(title, "(?<=,) (?=ccc)", perl = TRUE)[[1]]
+    title <- strsplit(title, " (?=\\(?ccc = )", perl = TRUE)[[1]]
   }
   paste(strwrap(title, width = characters + 1), collapse = "\n")
 }
@@ -335,7 +340,7 @@ drawing_layers <- function(layout, with_markers) {
 
   layers <- list()
   if (nrow(layout$vlines) > 0) {
-    layers <- list(ggplot2::geom_vline(ggplot2::aes(xintercept = .data$x), data = layout$vlines, linetype = "dashed",
+    layers <- list(ggplot2::geom_vline(ggplot2::aes(xintercept = .data$x), data = layout$vlines, linetype = "dotted",
                                        colour = TREATMENT_LINE_COLOR, linewidth = TREATMENT_LINE_WIDTH))
   }
   for (role in c("control", "region", "control_mean", "estimate", "treated")) {
@@ -343,16 +348,16 @@ drawing_layers <- function(layout, with_markers) {
     layers <- c(layers, if (role == "control") {
       list(lines_of(rows, linewidth = CONTROL_LINE_WIDTH, alpha = 0.8))
     } else if (role == "region") {
-      list(lines_of(rows, linewidth = REGION_LINE_WIDTH, alpha = 0.6))
+      list(lines_of(rows, linewidth = REGION_LINE_WIDTH, alpha = 0.85))
     } else if (role == "estimate" && nrow(rows) > 0) {
       # An estimate with its confidence interval, a black line in a light band, and a square
       # instead of a circle where there is no interval
       has_interval <- !is.na(rows$lower) & !is.na(rows$upper)
       c(confidence_band(rows, has_interval),
-        list(lines_of(rows, linewidth = LINE_WIDTH), points_of(rows[has_interval, ], size = 2, shape = 16),
-             points_of(rows[!has_interval, ], size = 2, shape = 15)))
+        list(lines_of(rows, linewidth = LINE_WIDTH), points_of(rows[has_interval, ], size = MARKER_SIZE, shape = 16),
+             points_of(rows[!has_interval, ], size = MARKER_SIZE, shape = 15)))
     } else {
-      list(lines_of(rows, linewidth = LINE_WIDTH), if (with_markers) points_of(rows, size = 1.8, shape = 16))
+      list(lines_of(rows, linewidth = LINE_WIDTH), if (with_markers) points_of(rows, size = MARKER_SIZE, shape = 16))
     })
   }
   layers[!vapply(layers, is.null, TRUE)]
@@ -397,7 +402,7 @@ legend_contents <- function(layout, with_markers) {
   kind <- names(extras)
   data.frame(label = c(lines$label, unname(extras)),
              color = c(unname(color), ifelse(kind == "no_interval", ESTIMATE_COLOR, TREATMENT_LINE_COLOR)),
-             linetype = c(linetype, ifelse(kind == "vline", "dashed", "blank")),
+             linetype = c(linetype, ifelse(kind == "vline", "dotted", "blank")),
              shape = c(ifelse(has_marker, 16, NA), ifelse(kind == "no_interval", 15, NA)),
              fill = c(rep(NA_character_, nrow(lines)), ifelse(kind == "band", ESTIMATE_BAND_COLOR, NA)),
              stringsAsFactors = FALSE)
@@ -428,7 +433,7 @@ draw_legend_key <- function(data, params, size) {
                                                               lwd = LINE_WIDTH * ggplot2::.pt))))
   }
   if (!is.null(data$shape) && !is.na(data$shape)) {
-    grobs <- c(grobs, list(grid::pointsGrob(0.5, 0.5, pch = data$shape, gp = grid::gpar(col = data$colour, fontsize = 6.5))))
+    grobs <- c(grobs, list(grid::pointsGrob(0.5, 0.5, pch = data$shape, gp = grid::gpar(col = data$colour, fontsize = 8))))
   }
   do.call(grid::grobTree, grobs)
 }
@@ -438,12 +443,22 @@ draw_legend_key <- function(data, params, size) {
 # Section 4: Axis ticks                                                                   #
 ###########################################################################################
 
+# The smallest distance (in points) between the ticks of successive periods
+PERIOD_TICK_SPACING <- 5
+
 axis_ticks <- function(layout, panel_width) {
 
-  # The horizontal axis, with ticks that fit in a panel of the given width (in points)
+  # The horizontal axis, with labels that fit in a panel of the given width (in points), and a
+  # tick at every period if they are not too close together
   ticks <- tick_positions(layout, panel_width)
+  periods <- if (is.null(layout$xticks)) seq(ceiling(min(layout$series$x)), floor(max(layout$series$x))) else layout$xticks$periods
+  every_period <- length(periods) <= panel_width / PERIOD_TICK_SPACING
+  if (every_period) {
+    ticks <- list(positions = periods, labels = ifelse(periods %in% ticks$positions, ticks$labels[match(periods, ticks$positions)], ""))
+  }
   ggplot2::scale_x_continuous(breaks = ticks$positions, labels = ticks$labels,
-                              guide = ggplot2::guide_axis(check.overlap = TRUE))
+                              # (this check drops every label if the first one is empty)
+                              guide = ggplot2::guide_axis(check.overlap = !every_period))
 }
 
 tick_positions <- function(layout, panel_width) {
@@ -453,7 +468,7 @@ tick_positions <- function(layout, panel_width) {
   if (!is.null(layout$xticks)) {
     positions <- layout$xticks$periods
     labels <- layout$xticks$labels
-    label_width <- 5.6 * (max(nchar(labels)) + 2)
+    label_width <- 6.2 * (max(nchar(labels)) + 2)
     step <- max(1, ceiling(length(positions) / max(2, floor(panel_width / label_width))))
     keep <- seq(1, length(positions), by = step)
     return(list(positions = positions[keep], labels = labels[keep]))

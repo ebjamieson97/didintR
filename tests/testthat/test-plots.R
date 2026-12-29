@@ -440,3 +440,32 @@ test_that("every coloured line can be told from the others", {
   expect_length(unique(series_color(1:16)), 16)
   expect_true(all(series_linetype(1:16) == "solid"))
 })
+
+test_that("the horizontal axis has a tick at every period and labels that are drawn", {
+  skip_if_not_installed("ggplot2")
+  layout <- plot_layout(FULL, plot_type = "event")
+  periods <- seq(min(layout$series$x), max(layout$series$x))
+  labelled <- tick_positions(layout, 150)
+  axis <- axis_ticks(layout, 150)
+  expect_equal(axis$breaks, periods)
+  expect_equal(periods[axis$labels != ""], labelled$positions)
+  expect_identical(axis$labels[axis$labels != ""], labelled$labels)
+  # In a panel that is too narrow only the labelled periods have a tick
+  narrow <- axis_ticks(layout, 30)
+  expect_equal(narrow$breaks, tick_positions(layout, 30)$positions)
+
+  # The labels are in the drawing, also when the first period has none
+  grDevices::pdf(NULL)
+  device <- grDevices::dev.cur()
+  on.exit(grDevices::dev.off(device))
+  grob <- ggplot2::ggplotGrob(plot(FULL, plot_type = "event", ccc = "hom"))
+  drawn <- grid::grid.force(grob)
+  text_of <- function(x) c(if (inherits(x, "text")) as.character(x$label), unlist(lapply(c(x$grobs, x$children), text_of)))
+  expect_true("0" %in% text_of(drawn$grobs[[grep("^axis-b", drawn$layout$name)[1]]]))
+})
+
+test_that("a panel title that is too long is split before the ccc option", {
+  expect_identical(wrap_panel_title("Homogeneous (ccc = \"hom\")", 200), "Homogeneous (ccc = \"hom\")")
+  expect_identical(wrap_panel_title("Homogeneous (ccc = \"hom\")", 90), "Homogeneous\n(ccc = \"hom\")")
+  expect_identical(wrap_panel_title("s01 (treated 2004), ccc = \"hom\"", 110), "s01 (treated 2004),\nccc = \"hom\"")
+})

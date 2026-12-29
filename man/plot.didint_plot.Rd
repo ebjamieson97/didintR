@@ -92,7 +92,7 @@ parallel trends or integrated parallel trends). The package ggplot2 must be inst
 The control regions of a treated region are the never-treated regions and, if \code{didint_plot()}
 was called with \code{notyet = TRUE}, the regions of later cohorts while they are not yet treated,
 as in \code{\link[=didint]{didint()}}. Panels of treated regions are ordered from the earliest treated region to the
-latest. A dashed vertical line marks the first treated period.
+latest. A dotted vertical line marks the first treated period.
 
 In the plots of \code{"conditional2"} and \code{"integrated2"} both lines are zero in the pre-treatment
 period. The gap between them is the treated region's ATT in each treated period, as \code{didint()}
